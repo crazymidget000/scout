@@ -320,3 +320,6 @@ December 6 follow-up: user approved trying requirements-first weights (experienc
 
 
 Role-relevance correction: reproduced broad AI/finance/data targets admitting commercial job titles via industry qualifiers. Added a per-selected-role commercial occupation guard before scoring, preserving explicit sales choices and saved tracker access. The exact user-entered target and reported title were requested but were not yet available during this check.
+
+
+December 7: replaced displayed rule scores with AI JD-only requirement extraction, then fixed-requirement resume review and deterministic weighted scoring. Same evidence drives cards, global ordering and email thresholds. Invalid quotations and malformed responses stay unscored. Real synthetic DashPass check confirmed three-year investment banking tenure, after earlier invalid responses exposed prompt/schema issues. No real user resume sent. Full semantic extraction and category completeness still require human evaluation.

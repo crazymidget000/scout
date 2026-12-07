@@ -23,6 +23,22 @@ node scripts/refresh-jobs.mjs
 The refresh command contacts the configured employer APIs and writes only public job data to the ignored `.data/` directory. Public board ingestion needs no API key; AI and optional email delivery require their own server-side configuration.
 
 
+## Evidence-based match scoring (December 7)
+
+Candidate retrieval now uses job-function title aliases and responsibility phrases before career-level fit and resume word overlap. It does not use the old qualification percentage to choose the first 25. Current function families cover finance, strategy, data analytics, AI/ML, software, product management, marketing and sales; other roles retain title matching. This is bounded rule-based retrieval, not full semantic search. Unreviewed results keep this retrieval order, and selecting Find my matches again reviews the next uncached batch. Completed evidence scores sort globally within the retrieved pool.
+
+The current UI uses scoreMode=evidence. AI first extracts requirements from the full JD without receiving the resume. A second AI request reviews the fixed requirements against numbered, reviewed profile evidence. Source references and completeness are validated before deterministic code calculates experience 40%, industry/domain 30%, education 20%, skills 10%. Absent categories are excluded, unknown evidence earns zero, and failed reviews remain unscored. Explicitly preferred and general soft criteria remain visible without adding points. The main score and qualification panels now use the same review. The old rule score is only an internal retrieval heuristic, never the displayed match score in this mode.
+
+For tenure, code checks the stated JD minimum and cited numeric duration or dated intervals, merges overlaps, and enforces the shortfall rule. Reviewed total tenure alone cannot establish relevant tenure. Source-valid quotations do not prove the AI's semantic interpretation: role boundaries, alternatives and missing requirements still need manual evaluation.
+
+A search checks up to 25 additional candidates in batches of five. Completed reviews sort globally before pagination. At a positive threshold, unchecked jobs remain in the review queue even though they are not displayed as matches. Completing a batch refreshes the global results without automatically launching another 25-job cycle. Cache keys include the reviewed evidence and full JD, expire after one hour and reset on server restart. The existing 20-request/hour budget remains: uncached JD extraction plus profile review uses two requests per batch. The full catalog is not AI-scored at once.
+
+Email preview and delivery now score a bounded shortlist of up to 25 jobs with the same evidence matcher and threshold. Preview therefore consumes AI credits. Incomplete reviews prevent delivery instead of falling back to rule percentages. Keep the local server running for scheduled mail. Mail provider setup and actual inbox delivery remain unverified.
+
+Verification: the new automated cases cover cited evidence, numeric tenure bounds, missing evidence, cache invalidation, partial skill support and global API ordering. A live synthetic three-year investment banking profile completed the DashPass review and received full tenure credit. This was a synthetic check, not verification of the user's actual profile. Earlier live responses failed validation and stayed unscored. The model can still omit or misclassify requirements; no recommendation-accuracy claim follows from this smoke test.
+
+The earlier implementation notes below describe historical versions and do not override this workflow.
+
 ## Global relevance and local email updates (December 6)
 
 All matching candidates are scored and sorted before pagination. The optional minimum-relevance filter is applied to the entire result set. The sidebar defaults to relevance ordering; optional AI only breaks relevance ties within the original first ten, so lower relevance never moves above higher relevance. Scores may still be low on later pages: use the minimum filter to exclude them. Refreshing the source catalog or changing the profile can change the order.
@@ -30,6 +46,8 @@ All matching candidates are scored and sorted before pagination. The optional mi
 The requirements-v2 match score evaluates recognized JD requirements, with experience 40%, industry/domain 30%, education 20% and required skills 10%. Categories with no recognized required criteria are excluded and the remaining weights normalized. Within a category, recognized requirements count equally. Missing candidate evidence earns zero; no recognized categories means Unscored. This can yield a high score on a sparse JD, so always inspect qualification evidence. Scores are conservative rule estimates, not validated suitability probabilities.
 
 Relevant tenure receives full credit at or above the requirement, proportional credit for smaller shortfalls, and zero if the shortfall exceeds two years or candidate tenure is below half the requirement. Total tenure is only an upper bound for specialized experience. The parser uses explicit relevant durations or dated entries with month precision and merges overlapping intervals; it does not add potentially overlapping declared durations. Unrecognized dates or relevance remain unknown. Title seniority is no longer a penalty, and title match contributes no points.
+
+December 6 fix: when a resume line names the required domain (for example a "Corporate Finance Associate" title) but its dates sit on a neighboring line, the nearest date range within two lines is attached to that entry. Dates further away are not borrowed. Within the skills category, each JD requirement counts once: skills named in the same bullet are averaged, and bullet markers no longer create duplicate checks.
 
 Industry/domain uses a finite vocabulary with evidence from reviewed text; unfamiliar industry language remains a review limitation. Degree comparison checks reviewed completion level and, where recognized, field of study; an unverified alternative experience path stays unknown. Listed skills receive partial credit unless usage evidence is recognized. Neither this rule estimate nor the separate AI interpretations prove eligibility.
 

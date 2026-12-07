@@ -1,10 +1,24 @@
 import {qualificationBullets} from './qualifications.mjs';
 import {extractExperience} from './job-evidence.mjs';
 export const relevanceWeights={experience:40,industry:30,education:20,skills:10};
-const fields=[['investment banking'],['banking','bank'],['financial analysis','financial analyst'],['corporate finance'],['financial planning','fp&a'],['accounting'],['insurance'],['healthcare','health care'],['biotechnology','biotech'],['pharmaceutical','pharma'],['real estate'],['retail'],['e-commerce','ecommerce'],['manufacturing'],['consulting'],['saas'],['fintech'],['data analysis','data analytics','analytics'],['machine learning'],['software engineering','software development'],['product management'],['marketing'],['sales'],['cybersecurity','information security'],['supply chain']];
+const fields=[['strategic finance','finance and strategy','finance & strategy'],['investment banking'],['banking','bank'],['financial analysis','financial analyst'],['corporate finance'],['financial planning','fp&a'],['accounting'],['insurance'],['healthcare','health care'],['biotechnology','biotech'],['pharmaceutical','pharma'],['real estate'],['retail'],['e-commerce','ecommerce'],['manufacturing'],['consulting'],['saas'],['fintech'],['data analysis','data analytics','analytics'],['machine learning'],['software engineering','software development'],['product management'],['marketing'],['sales'],['cybersecurity','information security'],['supply chain']];
 const normalize=s=>String(s||'').toLowerCase();
 const has=(text,term)=>new RegExp('(?:^|[^a-z0-9])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^a-z0-9])','i').test(text);
 const evidenceLines=profile=>[profile.reviewedText,profile.workExperience,profile.educationDetails].filter(Boolean).join('\n').split(/\n+|(?<=[.!?])\s+/).filter(x=>x.trim()&&!/\b(?:no|without|lack|aspiring|learning|seeking|interested)\b|looking to|would like to/i.test(x));
+const dateRange=/(?:\d{4}[-/]\d{1,2}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4})\s*(?:to|[-–—])\s*(?:\d{4}[-/]\d{1,2}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|present|current)/i;
+// For each matching line without its own date range, borrow the nearest date range within two lines
+// (next line first, then previous), so one entry's dates are not attributed to a distant entry.
+export function withEntryDates(lines,matches){
+  const out=[];
+  for(const line of matches){
+    if(!out.includes(line))out.push(line);
+    if(dateRange.test(line))continue;
+    const i=lines.indexOf(line);if(i<0)continue;
+    const near=[i+1,i-1,i+2,i-2].map(j=>lines[j]).find(l=>l&&dateRange.test(l));
+    if(near&&!out.includes(near))out.push(near);
+  }
+  return out;
+}
 export function datedExperience(lines,now=new Date()){
   const months='jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
   const part=`(?:\\d{4}[-/]\\d{1,2}|(?:${months})\\.?\\s+\\d{4})`;
@@ -52,8 +66,10 @@ export function relevanceFor(job,profile,assessment){
     const explicit=candidates.flatMap(line=>extractExperience(line).map(x=>({years:x.min,line})));
     // Never add separate durations: periods may overlap. Use the largest explicit relevant duration.
     const best=explicit.sort((a,b)=>b.years-a.years)[0];
-    const dated=datedExperience(candidates);
-    let years=best?.years??dated??(!specialized?total:null),evidence=best?.line||(dated!==null?candidates.join(' | '):!specialized&&total!==null?'Reviewed total experience: '+total+' years':null);
+    // Resumes often put dates on a line next to the title, not on the line naming the domain.
+    const datedLines=specialized?withEntryDates(lines,candidates):candidates;
+    const dated=datedExperience(datedLines);
+    let years=best?.years??dated??(!specialized?total:null),evidence=best?.line||(dated!==null?datedLines.join(' | '):!specialized&&total!==null?'Reviewed total experience: '+total+' years':null);
     // Total tenure is an upper bound, not proof of specialized tenure.
     if(years!==null&&total!==null)years=Math.min(years,total);
     if(years===null&&total!==null&&experienceCredit(req.min,total)===0){years=total;evidence='Reviewed total experience: '+total+' years (upper bound only)';}
@@ -72,10 +88,19 @@ export function relevanceFor(job,profile,assessment){
     add('education',requirement,value,actual?'Reviewed completed level: '+profile.educationLevel+(degreeEvidence?' | '+degreeEvidence:''):null,alternate?'Alternative experience path must be checked; the rule score does not assume it is met.':fieldSupported?'Completed degree level compared with JD requirement.':'Degree level has evidence; requested field needs confirmation.');
     if(alternate&&value===0)checks.at(-1).status='unknown';
   }
-  const skills=assessment.checks.filter(c=>c.kind==='skill'&&!c.preferred&&!['leadership','communication','strategy'].includes(c.label));
+  const skills=assessment.checks.filter(c=>c.kind==='skill'&&!c.preferred&&!/\bor\b[^)]{0,45}willingness to learn/i.test(c.requirement)&&!['leadership','communication','strategy'].includes(c.label));
+  // Each JD requirement counts once: skills named in the same bullet are averaged into one check.
+  const bySkillRequirement=new Map();
   for(const c of skills){
     const concrete=c.evidence&&/\b(?:built|used|developed|implemented|analy[sz]ed|created|led|managed|designed|delivered|automated|maintained|worked)\b/i.test(c.evidence);
-    add('skills',c.requirement,c.status==='supported'?(concrete?1:.5):0,c.evidence,c.status==='supported'?(concrete?'Use of the skill appears in reviewed evidence.':'Skill is listed without a concrete usage example.'):c.explanation);
+    const requirement=String(c.requirement).replace(/^\s*[•●▪◦*-]\s*/,'').trim(),key=normalize(requirement);
+    if(!bySkillRequirement.has(key))bySkillRequirement.set(key,{requirement,items:[]});
+    bySkillRequirement.get(key).items.push({label:c.label,value:c.status==='supported'?(concrete?1:.5):0,evidence:c.evidence,detail:c.status==='supported'?(concrete?'Use of the skill appears in reviewed evidence.':'Skill is listed without a concrete usage example.'):c.explanation});
+  }
+  for(const {requirement,items} of bySkillRequirement.values()){
+    const value=items.reduce((n,x)=>n+x.value,0)/items.length;
+    const detail=items.length===1?items[0].detail:items.map(x=>x.label+': '+(x.value===1?'used':x.value>0?'listed only':'not evidenced')).join('; ');
+    add('skills',requirement,value,[...new Set(items.map(x=>x.evidence).filter(Boolean))].join(' | '),detail);
   }
   const components=Object.entries(relevanceWeights).map(([key,weight])=>{const rows=checks.filter(c=>c.category===key);return {key,weight,applicable:rows.length>0,fraction:rows.length?rows.reduce((n,c)=>n+c.value,0)/rows.length:0};});
   const denominator=components.reduce((n,c)=>n+(c.applicable?c.weight:0),0);

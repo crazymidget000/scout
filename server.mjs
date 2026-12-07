@@ -1,9 +1,11 @@
+import {createEvidenceMatcher} from './src/evidence-match.mjs';
 import {createSubscriptions,SubscriptionError} from './src/subscriptions.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import {compareRelevance} from './src/relevance.mjs';
 import { rankJobs } from './src/matching.mjs';
+import {retrieveJobs,compareRetrieval} from './src/retrieval.mjs';
 import { createCatalog } from './src/ingestion.mjs';
 import {createHistoryReader,historyForJob} from './src/h1b-history.mjs';
 import {domains,iconType} from './src/employers.mjs';
@@ -28,7 +30,7 @@ const assets = new Map([
   ['/profile-store.js', ['profile-store.js', 'text/javascript']]
   ,['/posting-format.js', ['posting-format.js', 'text/javascript']]
 ]);
-export function createServer(catalog=createCatalog(),ai=createAIService(),subscriptionService=null) { const rerank=createShortlistRanker(ai),checkQualifications=createQualificationChecker(ai),subscriptions=subscriptionService||createSubscriptions({catalog}); const app=http.createServer(async (req, res) => {
+export function createServer(catalog=createCatalog(),ai=createAIService(),subscriptionService=null) { const rerank=createShortlistRanker(ai),checkQualifications=createQualificationChecker(ai),evidenceMatcher=createEvidenceMatcher(ai),subscriptions=subscriptionService||createSubscriptions({catalog,selectJobs:async(jobs,s)=>{const sent=new Set(s.sentIds||[]);const candidates=retrieveJobs(jobs.filter(j=>j.status==='open'&&!sent.has(j.id)),s.profile).slice(0,25);for(let i=0;i<candidates.length;i+=5){const rows=await evidenceMatcher.check(candidates.slice(i,i+5),s.profile);if(rows.some(r=>r.state==='paused'))throw new SubscriptionError('Some AI matches are incomplete. No digest was sent.',503);}return candidates.map(j=>({...j,relevance:{score:evidenceMatcher.peek(j,s.profile)?.score??null}})).filter(j=>j.relevance.score!==null&&j.relevance.score>=s.minScore).sort(compareRelevance).slice(0,10);}}); const app=http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
@@ -40,7 +42,7 @@ export function createServer(catalog=createCatalog(),ai=createAIService(),subscr
     if (req.method === 'GET' && url.pathname === '/api/health') return json(200, { status: 'ok', mode: 'live-boards', ai:ai.status() });
     if(req.method==='GET' && url.pathname==='/api/subscription')return json(200,await subscriptions.status());
     if(req.method==='GET' && url.pathname==='/api/sources') { const {jobs,...coverage}=await catalog.peek();return json(200,coverage); }
-    if (req.method === 'POST' && ['/api/subscription','/api/subscription/preview','/api/subscription/send','/api/subscription/pause','/api/subscription/delete','/api/matches','/api/sources','/api/refresh','/api/job-status','/api/h1b-check','/api/ai/extract','/api/ai/assess','/api/ai/qualifications'].includes(url.pathname)) {
+    if (req.method === 'POST' && ['/api/ai/match','/api/subscription','/api/subscription/preview','/api/subscription/send','/api/subscription/pause','/api/subscription/delete','/api/matches','/api/sources','/api/refresh','/api/job-status','/api/h1b-check','/api/ai/extract','/api/ai/assess','/api/ai/qualifications'].includes(url.pathname)) {
       if (req.headers.origin && req.headers.origin !== `http://${host}`) return json(403, {error:'Origin not allowed'});
       if(req.headers['sec-fetch-site']==='cross-site')return json(403,{error:'Origin not allowed'});
       if(!req.headers['content-type']?.startsWith('application/json'))return json(415,{error:'JSON required'});
@@ -62,12 +64,12 @@ export function createServer(catalog=createCatalog(),ai=createAIService(),subscr
         if(profile.educationLevel!==undefined&&!['unknown','highschool','associate','bachelor','master','doctorate'].includes(profile.educationLevel))return json(400,{error:'Invalid education level'});
       }
       const snapshot=await catalog.get();
-      if(url.pathname==='/api/ai/qualifications'){
+      if(['/api/ai/qualifications','/api/ai/match'].includes(url.pathname)){
         if(!Array.isArray(profile.ids)||!profile.ids.length||profile.ids.length>5||new Set(profile.ids).size!==profile.ids.length)return json(400,{error:'Supply one to five distinct job IDs.'});
         if(!profile.profile||profile.profile.confirmed!==true)return json(400,{error:'Confirm your reviewed profile first.'});
         const selected=profile.ids.map(id=>snapshot.jobs.find(j=>j.id===id));
         if(selected.some(j=>!j))return json(404,{error:'A posting is no longer in the current catalog.'});
-        return json(200,{results:await checkQualifications(selected,profile.profile)});
+        return json(200,{results:await (url.pathname==='/api/ai/match'?evidenceMatcher.check(selected,profile.profile):checkQualifications(selected,profile.profile))});
       }
       if(url.pathname==='/api/ai/assess'){
         const job=snapshot.jobs.find(j=>j.id===profile.jobId);
@@ -87,19 +89,25 @@ export function createServer(catalog=createCatalog(),ai=createAIService(),subscr
       if(profile.yearsExperience!==undefined&&profile.yearsExperience!==null&&profile.yearsExperience!==''&&(!Number.isFinite(Number(profile.yearsExperience))||Number(profile.yearsExperience)<0||Number(profile.yearsExperience)>60))return json(400,{error:'Experience must be between 0 and 60 years.'});
       const search=(profile.search||'').trim().toLowerCase();
       const available=snapshot.jobs.filter(j=>(!profile.sourceId||j.sourceId===profile.sourceId)&&(!search||`${j.title} ${j.company} ${j.location||''} ${j.description}`.toLowerCase().includes(search)));
-      let ranked=rankJobs(available,profile),ranking={mode:'baseline',reviewedCount:0,message:'Related roles ordered by role relevance, then profile evidence.'};
-      if(profile.ranking==='ai'){
+      let ranked=profile.scoreMode==='evidence'?retrieveJobs(available,profile):rankJobs(available,profile),ranking={mode:'baseline',reviewedCount:0,message:'Related roles ordered by role relevance, then profile evidence.'};
+      if(profile.ranking==='ai'&&profile.scoreMode!=='evidence'){
         if(profile.confirmed!==true||typeof profile.reviewedText!=='string'||profile.reviewedText.trim().length<30)return json(400,{error:'Confirm your reviewed resume before AI ranking.'});
         try{const result=await rerank(ranked,profile);ranked=result.jobs;ranking=result.ranking;}catch(error){ranking={mode:'baseline',reviewedCount:0,message:error instanceof AIError?error.message:'AI ranking unavailable. Showing the baseline order.'};}
       }
       if(profile.minRelevance!==undefined&&(!Number.isInteger(profile.minRelevance)||profile.minRelevance<0||profile.minRelevance>100))return json(400,{error:'Minimum relevance must be between 0 and 100.'});
+      let reviewJobs=[];
+      if(profile.scoreMode==='evidence'){
+        reviewJobs=ranked.filter(j=>j.status==='open'&&!evidenceMatcher.peek(j,profile)).slice(0,25);
+        ranked=ranked.map(j=>{const match=evidenceMatcher.peek(j,profile);return {...j,match,relevance:{score:match?.score??null,method:'ai-evidence-v1'}};});
+        ranking={mode:'evidence',reviewedCount:ranked.filter(j=>j.match).length,candidateTotal:ranked.length,message:'Related job functions and responsibilities are shortlisted first, then career level and resume overlap. Completed reviews sort by match score; unchecked jobs remain in shortlist order. Each search reviews up to 25 more candidates.'};
+      }
       ranked=ranked.filter(j=>!profile.minRelevance||j.relevance.score!==null&&j.relevance.score>=profile.minRelevance);
-      ranked.sort(compareRelevance);
-      ranking.message=(ranking.mode==='baseline'?ranking.message+' ':'AI breaks relevance ties in the first ten candidates. ')+'All matching jobs are sorted by rule-based relevance before pagination. AI qualification coverage is a separate measure.';
+      ranked.sort(profile.scoreMode==='evidence'?((a,b)=>(b.relevance.score??-1)-(a.relevance.score??-1)||compareRetrieval(a,b)):compareRelevance);
+      if(profile.scoreMode!=='evidence')ranking.message=(ranking.mode==='baseline'?ranking.message+' ':'AI breaks relevance ties in the first ten candidates. ')+'All matching jobs are sorted by rule-based relevance before pagination. AI qualification coverage is a separate measure.';
       const page=Math.max(1,Math.min(10000,Math.trunc(Number(profile.page)||1))),pageSize=25;
       const {jobs,...coverage}=snapshot;
       const history=await readHistory();
-      return json(200, {jobs:await Promise.all(ranked.slice((page-1)*pageSize,page*pageSize).map(async job=>({...job,h1bHistory:historyForJob(job,await h1bClient.cached(job.company)||history)}))),total:ranked.length,page,pageSize,coverage,ranking,source:'live-boards'});
+      return json(200, {jobs:await Promise.all(ranked.slice((page-1)*pageSize,page*pageSize).map(async job=>({...job,h1bHistory:historyForJob(job,await h1bClient.cached(job.company)||history)}))),total:ranked.length,page,pageSize,coverage,ranking,reviewJobs:reviewJobs.map(j=>({...j,relevance:{score:null,method:'ai-evidence-v1'}})),source:'live-boards'});
     }
     const logo=url.pathname.match(/^\/logos\/([a-z0-9_-]+)\.img$/);
     if(req.method==='GET'&&logo&&domains[logo[1]]){try{const bytes=await readFile(new URL(`./.data/logos/${logo[1]}.img`,import.meta.url));const type=iconType(bytes);if(!type)return json(404,{error:'Logo unavailable'});res.writeHead(200,{'Content-Type':type,'Cache-Control':'public, max-age=86400'});return res.end(bytes);}catch{return json(404,{error:'Logo unavailable'});}}

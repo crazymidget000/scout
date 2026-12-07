@@ -22,9 +22,9 @@ export function digestJobs(jobs,subscription){
 }
 export function digestPayload(subscription,jobs){
   const entries=jobs.map(j=>`${j.title} — ${j.company}\nMatch: ${j.relevance.score} | ${j.location||'Location unknown'}\n${/^https:\/\//i.test(j.applicationUrl||'')?j.applicationUrl:'Open Scout to view the original posting.'}`);
-  return {to:[subscription.email],subject:`Scout: ${jobs.length} new matches at ${subscription.minScore}+ relevance`,text:`Your Scout job digest\n\n${entries.join('\n\n')}\n\nRelevance uses the same rule-based score as Discover, not AI qualification coverage or hiring probability. Historical H-1B filings do not guarantee sponsorship.\nManage, pause or delete this subscription in your local Scout app under Email updates. Your computer and Scout server must be running for scheduled delivery.`};
+  return {to:[subscription.email],subject:`Scout: ${jobs.length} new matches at ${subscription.minScore}+ relevance`,text:`Your Scout job digest\n\n${entries.join('\n\n')}\n\nMatch uses AI-reviewed requirements and deterministic weights, as in Discover. It is not hiring probability. Historical H-1B filings do not guarantee sponsorship.\nManage, pause or delete this subscription in your local Scout app under Email updates. Your computer and Scout server must be running for scheduled delivery.`};
 }
-export function createSubscriptions({catalog,mailer=createMailer(),file=new URL('../.data/subscription.json',import.meta.url),now=Date.now}={}){
+export function createSubscriptions({catalog,mailer=createMailer(),selectJobs=digestJobs,file=new URL('../.data/subscription.json',import.meta.url),now=Date.now}={}){
   let busy=false;
   const load=async()=>{try{return JSON.parse(await readFile(file,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}};
   const save=async value=>{const path=file instanceof URL?fileURL(file):file;await mkdir(dirname(path),{recursive:true});await writeFile(path+'.tmp',JSON.stringify(value),{mode:0o600});await rename(path+'.tmp',path);};
@@ -38,7 +38,7 @@ export function createSubscriptions({catalog,mailer=createMailer(),file=new URL(
     try{
       if(s.pending&&now()-s.pending.createdAt>23*3600000)throw new SubscriptionError('An old send has unconfirmed delivery. Pause this subscription and check the provider receipt before creating a new subscription.',409);
       if(!s.pending){
-        const snapshot=await catalog.refresh();const jobs=digestJobs(snapshot.jobs,s);
+        const snapshot=await catalog.refresh();const jobs=await selectJobs(snapshot.jobs,s);
         if(!jobs.length){s.nextDueAt=now()+frequencies[s.frequency];s.lastCheckedAt=now();s.error=null;await save(s);return {state:'no_new_matches',count:0};}
         s.pending={key:randomUUID(),createdAt:now(),ids:jobs.map(j=>j.id),payload:digestPayload(s,jobs)};
       }
@@ -65,7 +65,7 @@ export function createSubscriptions({catalog,mailer=createMailer(),file=new URL(
     });},
     async pause(){return exclusive(async()=>{const s=await load();if(s){s.enabled=false;await save(s);}return publicState(s);});},
     async remove(){return exclusive(async()=>{await save(null);return publicState(null);});},
-    async preview(){const s=await load();if(!s)throw new SubscriptionError('Save a subscription first.');const snapshot=await catalog.get();return {jobs:digestJobs(snapshot.jobs,s).map(j=>({id:j.id,title:j.title,company:j.company,score:j.relevance.score})),snapshotOnly:true};},
+    async preview(){const s=await load();if(!s)throw new SubscriptionError('Save a subscription first.');const snapshot=await catalog.get();return {jobs:(await selectJobs(snapshot.jobs,s)).map(j=>({id:j.id,title:j.title,company:j.company,score:j.relevance.score})),snapshotOnly:true};},
     run,
     start(){const timer=setInterval(()=>run().catch(()=>{}),60000);timer.unref();run().catch(()=>{});return ()=>clearInterval(timer);}
   };

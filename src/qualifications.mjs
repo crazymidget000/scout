@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
+import {repairRequirementBoundaries} from './job-evidence.mjs';
 // Preserve source bullets; never substitute responsibilities or preferred qualifications.
 export function qualificationBullets(description){
-  const rows=String(description||'').replace(/\r/g,'').split(/\n+/).map(x=>x.replace(/^\s*[•●▪◦*-]\s*/, '').trim()).filter(Boolean);
+  const rows=repairRequirementBoundaries(description||'').replace(/\r/g,'').split(/\n+/).map(x=>x.replace(/^\s*[•●▪◦*-]\s*/, '').trim()).filter(Boolean);
   const start=/^(?:basic qualifications|minimum qualifications|minimum requirements(?: for (?:the|this) role)?|required qualifications|required skills and experience|qualifications|requirements|what you bring|what you'll bring|what you bring to the team|what we require|to thrive in this role, you have|what we look for|what we're looking for|.*here's what we're looking for|you should have|what you need|what you'll need|who you are|about you|we're excited about you because|you have)[\s:.…]*$/i;
   const end=/^(?:preferred qualifications|preferred|nice to have|bonus|you will also likely have|an ideal candidate also has|relocation statement|in-office requirement statement|why [a-z]|commitment to|responsibilities|what you'll do|what you will do|about (?:us|the team|mongodb|datadog)|benefits|compensation|wage notice|annual base salary|the us base salary|salary|pay\b|what we offer|equal opportunity)/i;
   const bullets=[];let active=false;

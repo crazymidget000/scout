@@ -7,6 +7,10 @@ export function decodeEntities(value='') {
   });
   return text.replace(/[\u2013\u2014]/g,' - ');
 }
+export function repairRequirementBoundaries(value='') {
+  // Repair only recognizable glued requirement starts, retaining original wording.
+  return String(value).replace(/(a plus|preferred|\))(?=(?:Proficiency|Proven ability|Strong communication|Experience managing)\b)/g,'$1\n');
+}
 export function postingText(value='') {
   return decodeEntities(value)
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'')
@@ -57,10 +61,13 @@ export function extractSalary(text,structured=null) {
 }
 export function extractExperience(text){
   const results=[];
-  const regex=/\b(\d{1,2})(?:\s*(?:-|to)\s*(\d{1,2}))?\s*(\+|or more|or greater)?\s*years?[\t ]+(?:of[\t ]+)?[^\n.!?]{0,140}?\bexperience\b/gi;
+  const numbers={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20};
+  const numeral='(?:\\d{1,2}|'+Object.keys(numbers).join('|')+')';
+  const regex=new RegExp('\\b('+numeral+')(?:\\s*(?:-|to)\\s*('+numeral+'))?\\s*(\\+|or more|or greater)?\\s*years?[\\t ]+(?:of[\\t ]+)?[^\\n.!?]{0,140}?\\bexperience\\b','gi');
   const normalized=decodeEntities(text);
   for(const match of normalized.matchAll(regex)){
-    const min=Number(match[1]),max=match[2]?Number(match[2]):null;
+    const number=value=>numbers[value.toLowerCase()]??Number(value);
+    const min=number(match[1]),max=match[2]?number(match[2]):null;
     if(min>50||max!==null&&max<min)continue;
     const start=Math.max(normalized.lastIndexOf('\n',match.index)+1,match.index-60);
     let end=normalized.indexOf('\n',match.index+match[0].length);if(end<0||end>match.index+match[0].length+160)end=match.index+match[0].length+160;

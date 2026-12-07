@@ -1,5 +1,5 @@
 import {skillVocabulary} from '../public/resume.js';
-import {extractExperience} from './job-evidence.mjs';
+import {extractExperience,repairRequirementBoundaries} from './job-evidence.mjs';
 import {qualificationBullets} from './qualifications.mjs';
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const patterns=new Map();
@@ -7,12 +7,12 @@ const contains=(text,term)=>{
   if(!patterns.has(term))patterns.set(term,new RegExp(`(?:^|[^a-z0-9])${escape(term)}(?=$|[^a-z0-9])`,'i'));
   return patterns.get(term).test(text);
 };
-const aliases={Excel:['excel','microsoft excel'],SQL:['sql'],Python:['python'],'Power BI':['power bi','powerbi'],'financial modeling':['financial modeling','financial modelling'],'data analysis':['data analysis','data analytics']};
+const aliases={Excel:['excel','microsoft excel'],SQL:['sql'],Python:['python'],'Power BI':['power bi','powerbi'],'financial modeling':['financial modeling','financial modelling','financial model','financial models'],'data analysis':['data analysis','data analytics']};
 const lines=text=>String(text||'').split(/\n+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
 const requirementHeading=/^(?:requirements|qualifications|minim(?:um|un)(?: qualifications| requirements)?|preferred(?: qualifications)?|nice to have|bonus(?: points)?|what you bring|what we look for|what you.ll bring|you have|we.re excited about you|your expertise|about you)/i;
 const otherHeading=/^(?:about (?:the|our)|benefits|compensation|salary|pay range|our commitment|what we offer|why join|equal opportunity|responsibilities)/i;
 export function assessProfile(job,profile){
-  const statements=lines(job.description),resume=lines([profile.reviewedText,profile.workExperience,profile.educationDetails].filter(Boolean).join('\n')),declared=String(profile.skills||'').split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
+  const statements=lines(repairRequirementBoundaries(job.description)),resume=lines([profile.reviewedText,profile.workExperience,profile.educationDetails].filter(Boolean).join('\n')),declared=String(profile.skills||'').split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
   const candidates=[];let inRequirements=false,preferredSection=false;
   for(const line of statements){
     if(line.length<120&&requirementHeading.test(line)&&!line.includes(': ')){inRequirements=true;preferredSection=/preferred|nice to have|bonus/i.test(line);continue;}

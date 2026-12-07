@@ -7,7 +7,7 @@ import {postingBlocks,sponsorshipLabel} from './posting-format.js';
 import {extractResume} from './resume.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-let profile=null,resumeRecord=null,pendingFile=null,pendingText='',jobs=[],saved=new Map(),dismissed=new Set(),view='discover',page=1,total=0,lastDismissed,requestVersion=0;
+let profile=null,resumeRecord=null,pendingFile=null,pendingText='',jobs=[],reviewJobs=[],saved=new Map(),dismissed=new Set(),view='discover',page=1,total=0,lastDismissed,requestVersion=0;
 const fmt=value=>value?new Date(value).toLocaleString(): 'Not checked yet';
 const clean=value=>String(value||'').replace(/[\u2013\u2014]/g,' - ');
 const aiReviews=new Map();
@@ -15,11 +15,11 @@ let aiConfigured=false;
 function profileSignature(){return JSON.stringify(profile&&[profile.reviewedText,profile.workExperience,profile.educationDetails,profile.educationLevel,profile.yearsExperience]);}
 async function loadAIStatus(){try{const response=await fetch('/api/health');const data=await response.json();aiConfigured=Boolean(data.ai?.configured);$('ai-status').textContent=aiConfigured?'AI matching is on':'AI is offline. Showing local matches.';$('ai-extract').disabled=!aiConfigured;}catch{$('ai-status').textContent='Could not check AI configuration.';}}
 let qualificationEpoch=0;
-function qualificationResult(job){const row=aiReviews.get(job.id);return row?.signature===profileSignature()&&row.description===job.description?row.result:null;}
+function qualificationResult(job){const row=aiReviews.get(job.id);return row?.signature===profileSignature()&&row.description===job.description&&row.result.method==='ai-evidence-v1'?row.result:null;}
 function aiReviewPanel(job){
   const panel=el('section',undefined,'ai-review'),result=qualificationResult(job);
   if(!result&&job.status!=='open'){panel.append(el('p','Automatic qualification checks are paused until this posting is verified open.','muted'));return panel;}
-  if(!result){panel.append(el('p',aiConfigured?'Checking your qualifications...':'AI qualification review is offline.','muted'));for(const check of (job.relevance?.checks||[]).filter(c=>c.value<1).slice(0,2))panel.append(el('p',(check.status==='gap'?'Potential gap: ':'Needs review: ')+clean(check.requirement),'fit-highlight'));return panel;}
+  if(!result){panel.append(el('p',aiConfigured?'Checking your qualifications...':'AI qualification review is offline.','muted'));return panel;}
   if(['error','paused','no_section'].includes(result.state)){
     panel.append(el('p',result.state==='no_section'?'No score: no recognized requirements':matchFailure(result).title,'muted'),el('p',result.message));
     if(result.state==='paused')panel.append(el('p','This job has no completed check. A pause is not a low match score.','muted'));
@@ -27,7 +27,7 @@ function aiReviewPanel(job){
     if(result.state!=='no_section'){const retry=el('button','Retry unchecked jobs');retry.type='button';retry.onclick=()=>{if(result.retryAt>Date.now()){message('Please wait until '+fmt(result.retryAt)+' before retrying.');return;}retryUnchecked();};panel.append(retry);}
     return panel;
   }
-  const hard=result.checks.filter(c=>c.status!=='not_hard');
+  const hard=result.checks.filter(c=>c.importance==='required'&&c.status!=='not_hard');
   const priority={gap:0,unknown:1,partial:2,supported:3};
   const highlights=[...hard].sort((x,y)=>priority[x.status]-priority[y.status]).slice(0,2);
   const labels={supported:'Supported',partial:'Partial match',gap:'Potential gap',unknown:'Needs confirmation',not_hard:'Not scored'};
@@ -38,30 +38,30 @@ function aiReviewPanel(job){
 }
 function updateQualificationCards(){
   const current=view==='tracker'?[...saved.values()].map(x=>x.job):jobs;
-  for(const card of $('jobs').querySelectorAll('article[data-job-id]')){const job=current.find(j=>j.id===card.dataset.jobId);if(!job)continue;const result=qualificationResult(job);if(!result||card._qualificationResult===result)continue;card._qualificationResult=result;const score=card.querySelector('.score');if(!score)continue;card.querySelector('.ai-review')?.replaceWith(aiReviewPanel(job));}
+  for(const card of $('jobs').querySelectorAll('article[data-job-id]')){const job=current.find(j=>j.id===card.dataset.jobId);if(!job)continue;const result=qualificationResult(job);if(!result||card._qualificationResult===result)continue;card._qualificationResult=result;const score=card.querySelector('.score');if(!score)continue;score.classList.toggle('unscored',result.score==null);score.replaceChildren(document.createTextNode(result.score!=null?String(result.score):scoreLabel(result)),el('span','MATCH'));card.querySelector('.ai-review')?.replaceWith(aiReviewPanel(job));}
 }
 function retryUnchecked(){
-  const visible=view==='tracker'?[...saved.values()].map(row=>row.job):jobs;
+  const visible=view==='tracker'?[...saved.values()].map(row=>row.job):reviewJobs;
   for(const job of visible){const result=qualificationResult(job);if(result&&['error','paused'].includes(result.state)&&!(result.retryAt>Date.now()))aiReviews.delete(job.id);}
   message('Retrying unfinished checks. Completed scores are kept.');render();autoCheckQualifications();
 }
 async function autoCheckQualifications(){
   const epoch=++qualificationEpoch,signature=profileSignature();if(!profile||!aiConfigured||!['discover','tracker'].includes(view))return;
-  const visible=view==='tracker'?[...saved.values()].map(x=>x.job):jobs.filter(j=>!dismissed.has(j.id));
+  const visible=view==='tracker'?[...saved.values()].map(x=>x.job):reviewJobs.filter(j=>!dismissed.has(j.id));
   const pending=visible.filter(j=>!isExternalJob(j)&&j.status==='open'&&!qualificationResult(j));
   for(let i=0;i<pending.length;i+=5){
     if(epoch!==qualificationEpoch||signature!==profileSignature())return;
     const batch=pending.slice(i,i+5);
     $('ranking-status').textContent='Checking qualifications '+(i+1)+'-'+Math.min(i+5,pending.length)+' of '+pending.length+' remaining jobs. Completed scores stay visible.';
-    try{const response=await post('/api/ai/qualifications',{ids:batch.map(j=>j.id),profile:{...profile,confirmed:true,skills:undefined}});
+    try{const response=await post('/api/ai/match',{ids:batch.map(j=>j.id),profile:{...profile,confirmed:true,skills:undefined}});
       if(epoch!==qualificationEpoch||signature!==profileSignature())return;
-      for(const result of response.results){const job=batch.find(j=>j.id===result.jobId);if(job)aiReviews.set(job.id,{signature,description:job.description,result:{...result,...(result.retryAfterSeconds?{retryAt:Date.now()+result.retryAfterSeconds*1000}:{})}});}
+      for(const result of response.results){const job=batch.find(j=>j.id===result.jobId);if(job)aiReviews.set(job.id,{signature,description:job.description,result:{...result,method:'ai-evidence-v1',...(result.retryAfterSeconds?{retryAt:Date.now()+result.retryAfterSeconds*1000}:{})}});}
       const blocked=response.results.find(result=>['error','paused'].includes(result.state)&&matchFailure(result).pause);
-      if(blocked){for(const job of pending.slice(i+5))aiReviews.set(job.id,{signature,description:job.description,result:failedCheck(blocked,'paused')});updateQualificationCards();$('ranking-status').textContent='Qualification checks paused: '+matchFailure(blocked).title+'. Use Retry unchecked jobs after resolving the cause.';return;}
-    }catch(error){if(epoch!==qualificationEpoch||signature!==profileSignature())return;for(const job of batch)aiReviews.set(job.id,{signature,description:job.description,result:failedCheck(error)});if(matchFailure(error).pause){for(const job of pending.slice(i+5))aiReviews.set(job.id,{signature,description:job.description,result:failedCheck(error,'paused')});updateQualificationCards();$('ranking-status').textContent='Qualification checks paused: '+matchFailure(error).title+'. Completed scores are kept.';return;}}
+      if(blocked){for(const job of pending.slice(i+5))aiReviews.set(job.id,{signature,description:job.description,result:{...failedCheck(blocked,'paused'),method:'ai-evidence-v1'}});updateQualificationCards();$('ranking-status').textContent='Qualification checks paused: '+matchFailure(blocked).title+'. Use Retry unchecked jobs after resolving the cause.';return;}
+    }catch(error){if(epoch!==qualificationEpoch||signature!==profileSignature())return;for(const job of batch)aiReviews.set(job.id,{signature,description:job.description,result:{...failedCheck(error),method:'ai-evidence-v1'}});if(matchFailure(error).pause){for(const job of pending.slice(i+5))aiReviews.set(job.id,{signature,description:job.description,result:{...failedCheck(error,'paused'),method:'ai-evidence-v1'}});updateQualificationCards();$('ranking-status').textContent='Qualification checks paused: '+matchFailure(error).title+'. Completed scores are kept.';return;}}
     updateQualificationCards();
   }
-  if(view==='discover'&&epoch===qualificationEpoch){$('ranking-status').textContent='All results are ordered by relevance across pages. AI qualification coverage is separate and does not reorder this page.';}
+  if(view==='discover'&&epoch===qualificationEpoch&&pending.length){await refresh(null,false);}
 }
 function message(text){$('message').textContent=text;}
 async function post(path,data){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Object.assign(new Error(result.error||'Request failed. Please try again.'),{code:result.code,retryAfterSeconds:result.retryAfterSeconds,status:response.status});return result;}
@@ -82,7 +82,7 @@ function render(){
     const card=el('article',undefined,'job'),top=el('div',undefined,'job-top'),title=el('div');
     card.dataset.jobId=job.id;
     title.append(el('p',clean(job.company),'company'),el('h3',clean(job.title)));
-    const score=el('div',job.relevance?.score!=null?String(job.relevance.score):'Unscored','score');score.classList.toggle('unscored',job.relevance?.score==null);score.append(el('span','MATCH'));score.title='Match against recognized JD requirements';const identity=el('div',undefined,'employer-identity'),avatar=el('div',undefined,'employer-avatar');
+    const match=qualificationResult(job);const score=el('div',match?.score!=null?String(match.score):scoreLabel(match,{configured:aiConfigured,open:job.status==='open'}),'score');score.classList.toggle('unscored',match?.score==null);score.append(el('span','MATCH'));score.title='Match against recognized JD requirements';const identity=el('div',undefined,'employer-identity'),avatar=el('div',undefined,'employer-avatar');
     avatar.append(el('span',job.company.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()));
     const logo=el('img');logo.alt='';logo.loading='lazy';logo.src='/logos/'+job.sourceId.split(':')[1]+'.img';logo.onload=()=>avatar.classList.add('has-logo');logo.onerror=()=>logo.remove();avatar.append(logo);identity.append(avatar,title);top.append(identity,score);
     const meta=el('div',undefined,'meta');meta.append(el('span',clean(job.location).length>95?clean(job.location).slice(0,92)+'...':clean(job.location)||'Location not listed','badge'),el('span',clean(job.salary)||'Salary unknown','badge'),el('span',sponsorshipLabel(job),`badge ${job.sponsorship}`));
@@ -163,7 +163,7 @@ $('external-job').onsubmit=async event=>{
   }catch(error){$('external-message').textContent=error.message;}finally{button.disabled=false;}
 };
 function showCoverage(data){const ok=data.sources.filter(s=>s.status==='ok').length,failed=data.sources.filter(s=>s.status==='error').length;const summary=`${data.total.toLocaleString()} openings across ${ok} connected employer feeds${data.refreshing?' | Refreshing sources in the background; showing the last checked listings.':''}`;$('coverage-summary').textContent=summary;$('source-summary').textContent=summary;const selected=$('company-filter').value;$('company-filter').replaceChildren(el('option','All connected employers'));$('company-filter').firstChild.value='';for(const s of data.sources.filter(s=>s.count>0)){const option=el('option',`${s.company} (${s.count||0})`);option.value=s.id;$('company-filter').append(option);}$('company-filter').value=selected;}
-async function refresh(event){
+async function refresh(event,runChecks=true){
   qualificationEpoch++;event?.preventDefault();
   if(event)for(const [id,row] of aiReviews)if(['error','paused'].includes(row.result.state)&&!(row.result.retryAt>Date.now()))aiReviews.delete(id);
   if(!profile){setView('resume');message('Upload and review your resume before matching.');return;}
@@ -172,8 +172,8 @@ async function refresh(event){
   $('update-matches').disabled=true;message('Finding roles for your profile...');
   const updated={...profile,includeAdjacent:false,roles:$('roles').value.trim(),skills:undefined,location:$('location').value.trim(),educationLevel:$('education').value,yearsExperience:$('experience').value===''?null:Number($('experience').value),locationStrict:$('strict').checked,hideNoSponsorship:$('hide').checked};
   try{
-    await progressiveMatches(post,{...updated,confirmed:true,ranking:$('ranking').value,page,minRelevance:Number($('min-relevance').value),search:$('search').value,sourceId:$('company-filter').value},async(result,stage)=>{
-      profile=updated;resumeRecord={...resumeRecord,profile};jobs=result.jobs;total=result.total;
+    await progressiveMatches(post,{...updated,confirmed:true,ranking:'baseline',scoreMode:'evidence',page,minRelevance:Number($('min-relevance').value),search:$('search').value,sourceId:$('company-filter').value},async(result,stage)=>{
+      profile=updated;resumeRecord={...resumeRecord,profile};jobs=result.jobs;reviewJobs=result.reviewJobs||[];total=result.total;for(const job of jobs)if(job.match)aiReviews.set(job.id,{signature:profileSignature(),description:job.description,result:job.match});
       showCoverage(result.coverage);for(const job of jobs)if(saved.has(job.id))saved.get(job.id).job=job;
       $('ranking-status').textContent=stage==='preview'?'Showing local matches. AI is refining the order...':result.ranking?.mode==='ai'?'AI order ready. Checking qualifications in batches...':result.ranking?.message||'';
       message(result.coverage.sources.length&&result.coverage.sources.every(s=>s.status!=='ok')?'Sources could not be reached. Cached listings may be unverified.':'');
@@ -182,7 +182,7 @@ async function refresh(event){
     if(!current())return;
     await setRecord('resume',resumeRecord);
     if(!current())return;
-    autoCheckQualifications();
+    if(runChecks)autoCheckQualifications();
     // Saving and status reconciliation no longer delay the first results.
     void persistTracker();
   }catch(error){if(current())message(error.message);}

@@ -63,3 +63,20 @@ test('global relevance order holds across pages and optional AI cannot move a lo
   for(const mode of ['baseline','ai']){const pages=await Promise.all([1,2,3].map(p=>request(p,mode)));const all=pages.flatMap(p=>p.jobs);assert.equal(new Set(all.map(j=>j.id)).size,60);for(let i=1;i<all.length;i++)assert.ok((all[i-1].relevance.score??-1)>=(all[i].relevance.score??-1));}
   const filtered=await request(1,'baseline',90);assert.equal(filtered.total,20);assert.ok(filtered.jobs.every(j=>j.relevance.score>=90));
 });
+test('specialized tenure uses the date line of the same resume entry, but not distant entries',()=>{
+  const job=make('entry-dates','Requirements\n4+ years of corporate finance experience.');
+  const resume=['EXPERIENCE','Acme Tech - Corporate Finance Associate','Jun 2019 - Jul 2025','Built budgets in Excel.'].join('\n');
+  const matched=rankJobs([job],{...profile,yearsExperience:6,reviewedText:resume})[0];
+  assert.equal(matched.relevance.components.find(c=>c.key==='experience').fraction,1);
+  const distant=['Acme Tech - Corporate Finance Associate','Built budgets in Excel.','Led planning.','Reported to the CFO.','Brand Co - Marketing Manager','Jun 2015 - Jul 2025'].join('\n');
+  const unrelated=rankJobs([job],{...profile,yearsExperience:10,reviewedText:distant})[0];
+  assert.equal(unrelated.relevance.components.find(c=>c.key==='experience').fraction,0,'dates more than two lines away are not borrowed');
+});
+test('skills named in one JD requirement count once and bullet markers do not create duplicates',()=>{
+  const job=make('one-skill-bullet','Requirements\n• Advanced Excel and financial modeling skills.\n• SQL proficiency.');
+  const result=rankJobs([job],{...profile,reviewedText:'Built financial models in Excel. Used SQL to analyze data.'})[0];
+  const skills=result.relevance.checks.filter(c=>c.category==='skills');
+  assert.equal(skills.length,2);
+  assert.ok(skills.every(c=>!c.requirement.startsWith('•')));
+  assert.equal(result.relevance.components.find(c=>c.key==='skills').fraction,1);
+});
