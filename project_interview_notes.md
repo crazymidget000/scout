@@ -1,5 +1,35 @@
 # Scout — Project Interview Notes
 
+## Compact layout, JD bullets and progressive loading — December 3, 2026
+
+User supplied a screenshot of separated bullets and long gaps, and requested a denser layout and faster matching/history checks. Located the exact cached Verkada `(Sr) Associate / Manager, Corporate Finance - Capital Markets` posting: descriptions contained standalone bullet lines. Fixed ingestion and rendering, including legacy cached text; the exact sample has no empty list items. Reduced header/hero/card/sidebar spacing and JD line height.
+
+Search now publishes baseline results before AI reranking and does not block discovery on saved-job reconciliation. Qualification batches display progress. Page H-1B checks run two employers concurrently, update title-specific evidence in place and no longer trigger a full search/AI rerank. Cached catalogs refresh in the background with an explicit notice; first ingestion still waits. Catalog snapshots are memoized between changes and concurrent cold loads share work.
+
+Configured model was verified as the default openai/gpt-4.1-mini; no model switch. H-1B queries use h1bdata.info, not the model. Local catalog-only measurements for 12,814 records were about 4.1 s cold / 74–80 ms repeated before, versus 3.0 s cold / below 1 ms repeated after; these are one-process local snapshot timings, not end-to-end API or browser latency benchmarks. 66 automated tests passed, including orphan bullets, progressive rendering order, stale-response isolation, two-employer concurrency and background refresh. Browser visual QA and real-provider latency benchmarking remain outstanding.
+
+## Typography and interface refinement — December 3, 2026
+
+User requested a more polished visual treatment, retaining green/gray/black and referencing https://eliseai.com/careers. Read the reference page and public CSS; browser rendering inspection was unavailable. Replaced accumulated CSS overrides with one design system: locally served open-source Manrope regular/semibold (SIL OFL included), large sentence-case headline, clearer body/metadata hierarchy, cool gray background, forest-green actions, fine borders, restrained card elevation, and consistent form/disclosure/navigation styling. Desktop filters remain accessible in a scrollable sticky panel; narrower layouts stack and navigation wraps on small phones. This is an adaptation, not a claim to use EliseAI's exact fonts or reproduce its rendered design. Local browser screenshot/visual QA remains outstanding because the browser access host is unavailable.
+
+## General role discovery, scoring recovery and evaluation — December 3, 2026
+
+Expanded the opt-in local role suggestion vocabulary beyond finance to AI/ML, data, software, product, marketing, sales, design, operations, HR, security/cloud and healthcare, with explanations and common Chinese field aliases. This remains a finite curated vocabulary, not personalized LLM-generated career advice.
+
+Qualification failures now preserve their original cause and retry metadata on paused cards. Cards distinguish Checking/Paused/Retry/Unscored; an absent score is not a low match score. Added retry of unfinished visible checks without reranking, cooldown-aware retries, and sharing of simultaneous job/profile checks. Search-only preference changes retain completed qualification evidence. The local hourly request budget remains unchanged.
+
+61 automated tests passed. A synthetic live qualification check completed one job with two hard criteria and a 50% evidence score after sandbox network failure required an approved external retry. No actual user resume was sent. This confirms a small current request works, not the cause of the earlier user failure or full browser behavior. Browser end-to-end verification remains outstanding.
+
+Prepared and ran offline evaluation scaffolding: 150 frozen cached public jobs (30 each across five title groups), five synthetic profiles, 750 pending human judgments, keyword and Scout-rule ranking outputs. Data and marketing profiles returned only 9 and 3 rule candidates, a candidate-coverage limitation to inspect. Quality metrics remain pending, and the optional five-request LLM condition and grounding review have not run. Instructions are in README.md; no quality improvement is claimed.
+
+## Tracker and explicit role approval — December 2, 2026
+
+Implemented the agreed external-job entry workflow: title, company, HTTPS link, optional notes and application status, persisted in browser storage. External entries are labeled user-added and unverified; they are excluded from automatic catalog status, qualification and filing-history requests. Exact duplicate links ignoring fragments are rejected. Saved catalog postings that are closed/unverified also skip automatic qualification checks.
+
+Removed automatic adjacent-finance expansion, including the legacy broad preference. Related-role suggestions now explain their relevance individually; Add role updates the editable desired-role list, and Find my matches saves/applies it. Remove role reverses the choice. Unselected suggestions do nothing; non-finance roles can be added manually. This is a title-based retrieval improvement, not full semantic search.
+
+53 automated tests pass, including external-entry validation/serialization, catalog isolation, explicit role selection/removal and HTTP routing. Browser verification was attempted but the browser access host is unavailable, so upload-to-tracker end-to-end behavior, responsive layout and keyboard flows remain unverified. No real profile was sent to AI and no live provider checks were made in this pass. Restart the local server before using the new modules. Formal evaluation and coursework artifacts remain outstanding; see project_gap_analysis.md.
+
 ## H1Bdata source and JD formatting correction — December 1, 2026
 
 User requested an explanation of LCA versus H-1B petition filings, supplied h1bdata.info as a source, preferred useful filing-history badges over generic unknown sponsorship, and showed a JD-formatting bug. h1bdata.info states it indexes DOL LCA disclosures; it is not a USCIS petition/approval database. Its robots.txt allowed public crawling when checked. Added bounded on-demand public employer lookups (not a documented API), 24-hour per-employer caching, exact normalized employer checks, title-word similarity, source links, dates, and case-ID deduplication. Real DoorDash history was retrieved; the DashPass finance role matches historical Associate, Finance & Strategy records. The index search table does not show visa class/status, so those are not inferred.
@@ -279,3 +309,14 @@ Status: Complete. See the final answers at the top of this file. Do not extend t
 - **MBA seniority:** Prior experience and target level remain unknown; avoid assuming all new graduates want entry-level jobs.
 - **Evaluation update:** User explicitly excluded time-saved comparison. Use relevance comparison and grounded-explanation checks from the proposal.
 - **Deferred follow-ups:** Coursework rubric/deadline, implementation resources, tracker priority, admin scope, and all remaining roadmap topics.
+
+
+## December 6: consistent ranking, requirement coverage and email digests
+
+Replaced page-only qualification ordering with transparent global relevance before pagination; exposed the 30/35/25/10 component weights and seniority adjustment, minimum relevance filter, and separate AI qualification coverage. Expanded conversational/minimum JD heading recognition. Added local daily/three-day/weekly email digest settings, preview, pause/delete, provider receipts, deduplication and persisted retry keys. Recipient default is kept only in ignored local configuration. No real email delivered; provider setup and browser visual QA remain outstanding. Prior evaluation outputs do not validate the new weights.
+
+
+December 6 follow-up: user approved trying requirements-first weights (experience 40, industry/domain 30, education 20, skills 10), normalizing absent categories, zero tenure credit for a shortfall over two years or below half the requirement, and plain numeric cards. Removed title points, title seniority penalty and per-card score explanations. Preserved AI qualification evidence, moved scoring explanation to a collapsed page footer, and kept global sorting/email thresholds on one conservative rule score. This is not full semantic matching; unknown dates and industry terminology need review.
+
+
+Role-relevance correction: reproduced broad AI/finance/data targets admitting commercial job titles via industry qualifiers. Added a per-selected-role commercial occupation guard before scoring, preserving explicit sales choices and saved tracker access. The exact user-entered target and reported title were requested but were not yet available during this check.

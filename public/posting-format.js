@@ -1,19 +1,17 @@
 // Shared, testable interpretation of plain posting text. Never inject source HTML.
 export function postingBlocks(value) {
-  const blocks=[];
-  for(const paragraph of String(value||'').replace(/\r\n?/g,'\n').split(/\n\s*\n/)){
-    let list=null;
-    for(const raw of paragraph.split('\n')){
-      const line=raw.trim();if(!line)continue;
-      if(/^\u2022\s*/u.test(line)){
-        if(!list){list={type:'list',items:[]};blocks.push(list);}
-        list.items.push(line.replace(/^\u2022\s*/u,''));
-      }else{
-        list=null;
-        const heading=line.length<85&&!/[.!?]$/.test(line)&&(/^(?:about|what|who|why|your|our|requirements|qualifications|responsibilities|benefits|compensation|preferred|minimum|you|we|the opportunity)\b/i.test(line)||/:$/.test(line));
-        blocks.push({type:heading?'heading':'paragraph',text:line});
-      }
-    }
+  const blocks=[];let list=null,pendingBullet=false;
+  for(const raw of String(value||'').replace(/\r\n?/g,'\n').split('\n')){
+    const line=raw.trim();if(!line)continue;
+    if(/^[•●▪◦*-]$/u.test(line)){pendingBullet=true;continue;}
+    const bullet=line.match(/^(?:[•●▪◦]\s*|[-*]\s+)(.+)$/u);
+    const heading=line.length<85&&!/[.!?]$/.test(line)&&(/^(?:about|what|who|why|your|our|requirements|qualifications|responsibilities|benefits|compensation|preferred|minimum|you|we|the opportunity)\b/i.test(line)||/:$/.test(line));
+    const sectionBoundary=/^(?:requirements|qualifications|responsibilities|benefits|compensation|(?:basic|minimum|required|preferred) qualifications|what you'll do|what you will do|about us|about the team):?$/i.test(line);
+    if(bullet||(pendingBullet&&!sectionBoundary)){
+      if(!list){list={type:'list',items:[]};blocks.push(list);}
+      list.items.push(bullet?bullet[1].trim():line);
+    }else{list=null;blocks.push({type:heading?'heading':'paragraph',text:line});}
+    pendingBullet=false;
   }
   return blocks;
 }

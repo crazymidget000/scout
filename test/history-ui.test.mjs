@@ -5,12 +5,25 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {postingBlocks,sponsorshipLabel} from '../public/posting-format.js';
-import {extractExperience} from '../src/job-evidence.mjs';
+import {extractExperience,postingText} from '../src/job-evidence.mjs';
 import {createH1bDataClient,parseHistoryTable} from '../src/h1bdata-client.mjs';
 test('JD headings and paragraphs are not converted to bullet lists',()=>{
   const blocks=postingBlocks('About the Team\n\nDashPass is a subscription product.\n\nRequirements\n\n\u2022 SQL\n\u2022 Excel');
   assert.deepEqual(blocks.map(b=>b.type),['heading','paragraph','heading','list']);assert.deepEqual(blocks[3].items,['SQL','Excel']);
   assert.equal(postingBlocks('An ordinary line without punctuation')[0].type,'paragraph');
+});
+
+test('standalone bullets from nested JD paragraphs attach to their text without empty list items',()=>{
+  const legacy="What You'll Do\n\n•\nOwn capital structure analysis. Build and maintain models.\n\n•\nLead debt capital markets work.\n\nRequirements\n\n•\nBachelor degree required.";
+  const blocks=postingBlocks(legacy);
+  assert.deepEqual(blocks.map(x=>x.type),['heading','list','heading','list']);
+  assert.equal(blocks[1].items.length,2);assert.match(blocks[1].items[0],/^Own capital/);
+  assert.ok(blocks.filter(x=>x.items).every(x=>x.items.every(Boolean)));
+  const html="<h3>What You'll Do</h3><ul><li><div><p>Own capital structure analysis.</p></div></li><li><p>Lead debt capital markets work.</p></li></ul>";
+  const text=postingText(html);assert.ok(!text.includes('•\n'));assert.deepEqual(postingBlocks(text)[1].items,['Own capital structure analysis.','Lead debt capital markets work.']);
+  assert.equal(postingText(text),text);
+  assert.deepEqual(postingBlocks('•\nYou have strong SQL skills')[0].items,['You have strong SQL skills']);
+  assert.deepEqual(postingBlocks('•\n\nRequirements\n•'),[{type:'heading',text:'Requirements'}]);
 });
 test('badge only claims history when matched and never overrides an explicit refusal',()=>{
   assert.equal(sponsorshipLabel({sponsorship:'unknown'}),'H-1B history not checked');

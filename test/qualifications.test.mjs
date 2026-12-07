@@ -58,6 +58,20 @@ test('qualification cache invalidates on changed evidence and reuses identical j
   await checker([job],{...profile,reviewedText:'Changed reviewed experience.'});assert.equal(calls,2);
   await checker([{...job,description:job.description+' More criteria.'}],profile);assert.equal(calls,3);
 });
+
+test('overlapping simultaneous qualification requests share in-flight job checks',async()=>{
+  let calls=0,release;const waiting=new Promise(r=>release=r);
+  const checker=createQualificationChecker({qualifications:async jobs=>{calls++;await waiting;return jobs.map(j=>({jobId:j.id,score:50,state:'complete'}));}});
+  const first=checker([job],profile),second=checker([job],profile);release();
+  const results=await Promise.all([first,second]);assert.equal(calls,1);assert.equal(results[1][0].score,50);
+});
+
+test('failed shared qualification requests can be explicitly retried',async()=>{
+  let calls=0;const checker=createQualificationChecker({qualifications:async jobs=>{calls++;if(calls===1)throw new Error('temporary failure');return jobs.map(j=>({jobId:j.id,score:50,state:'complete'}));}});
+  const results=await Promise.allSettled([checker([job],profile),checker([job],profile)]);
+  assert.ok(results.every(x=>x.status==='rejected'));assert.equal(calls,1);
+  assert.equal((await checker([job],profile))[0].score,50);assert.equal(calls,2);
+});
 test('automatic qualification endpoint uses catalog jobs and enforces batch and review boundaries',async t=>{
   let calls=0;const ai=mock({jobs:[{id:job.id,checks}]});const real=ai.qualifications;ai.qualifications=async(...args)=>{calls++;return real(...args);};
   const server=createServer({get:async()=>({jobs:[job],sources:[]})},ai);await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));

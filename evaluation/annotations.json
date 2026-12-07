@@ -1,0 +1,4505 @@
+{
+  "rubric": "Judge each profile/job pair: 0 irrelevant, 1 plausible but weak/uncertain, 2 relevant, 3 strongly relevant. Use stated role preferences and evidenced qualifications; missing evidence is uncertainty, not a proven gap. Do not infer protected traits. null means unjudged, not zero.",
+  "judgments": [
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:coinbase:8250032",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:samsara:8223708",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "ashby:plaid:8b5aa324-bbb5-472b-8536-76b705c80829",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:coinbase:7993006",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:chime:8594959002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:chime:8779819002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8716662002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:8592951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:8928995002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:elastic:8285461",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:reddit:8359289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:samsara:8247289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:gitlab:8895702002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:elastic:8258750",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:8893596002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8403104",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8692498002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8128431",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8328622",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:7917957",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8946179002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8955951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8186442",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8405220",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:pinterest:7656243",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:8592952002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:toast:7931717",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8895420002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:coinbase:7948222",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8282012",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "ashby:notion:3979a6f5-2abb-447b-bd3a-0565b06bae24",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:gusto:7168696",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:7905576",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:reddit:8125507",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:reddit:7772274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:samsara:7982331",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:elastic:8347901",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:figma:6233043004",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hellofresh:8113665",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:doordashusa:7658934",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:spotify:b459a23c-18bd-43f6-a8fa-2a3165c8dac7",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:spotify:288ef608-a1e5-4127-b606-3a9981640f91",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8281941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:palantir:ca222ecd-b659-4e3e-aee5-d85655c7bbc8",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8931110002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:8892968002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8022713",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8931042002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:duolingo:8962924002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8304154",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:doordashusa:8204111",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8807816002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:toast:8267171",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:pinterest:8238679",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:zoox:0168ad29-2fd8-4c91-865c-b9fff8aa30c1",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8658738002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:cloudflare:7804941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:elastic:8306238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:affirm:8011130003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:airbnb:8331899",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:coinbase:8221238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:5601881",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:flexport:8040985",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hubspotjobs:8128853",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:cloudflare:8109620",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:gitlab:8827370002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:duolingo:8759720002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8224590",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:zoox:7bf2a9b3-8aa5-4950-b8b8-14306ef1069f",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:cloudflare:8050813",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8304288",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "ashby:plaid:98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hellofresh:7387627",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hellofresh:7704587",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8326579",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:airbnb:8329612",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:sofi:7963974003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:gitlab:8883003002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:lyft:8648040002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8946059002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:7813411",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:affirm:8003170003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:datadog:8128810",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8946083002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "ashby:notion:6597b600-7781-46e6-b70a-a9af4fb2b61b",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:samsara:7858719",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:toast:8243192",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "lever:zoox:17b2714f-5454-48a4-bb76-d14157575498",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:oscar:7921616",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:datadog:8226275",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:affirm:8011040003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:coinbase:8415721",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:sofi:7894776003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:affirm:8075412003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8177034",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:brex:8967970002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8264005",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:affirm:8006359003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:reddit:8407162",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:airbnb:8304183",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:asana:8017552",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hellofresh:8402212",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8226893",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:coinbase:8360386",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8140438",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:doordashusa:8237757",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:airbnb:8303047",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8406987",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "ashby:notion:be6e1a35-d467-48e6-96bf-62afc4ad0126",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:7110499002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:8326570002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:databricks:7649411002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8406995",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8306158",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:7737124",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8248427",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:verkada:5268914007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8128356",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:datadog:8121553",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8175661",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8220791",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:datadog:8139190",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:brex:8932573002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8731862002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:7172630",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8367100",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8407547",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:brex:8959174002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:pinterest:8219728",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:spacex:8675308002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:verkada:5255690007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hellofresh:8239228",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:brex:8965546002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:okta:8162877",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:cloudflare:8374274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:gitlab:8920177002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:pinterest:8239425",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:stripe:8332884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:7996805",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hubspotjobs:5986980",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:reddit:7701558",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8355201",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:pinterest:8395884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:twilio:8306459",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:verkada:5255170007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:brex:8784432002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:mongodb:8348261",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-finance",
+      "jobId": "greenhouse:hellofresh:8403378",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:coinbase:8250032",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:samsara:8223708",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "ashby:plaid:8b5aa324-bbb5-472b-8536-76b705c80829",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:coinbase:7993006",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:chime:8594959002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:chime:8779819002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8716662002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:8592951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:8928995002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:elastic:8285461",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:reddit:8359289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:samsara:8247289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:gitlab:8895702002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:elastic:8258750",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:8893596002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8403104",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8692498002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8128431",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8328622",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:7917957",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8946179002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8955951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8186442",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8405220",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:pinterest:7656243",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:8592952002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:toast:7931717",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8895420002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:coinbase:7948222",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8282012",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "ashby:notion:3979a6f5-2abb-447b-bd3a-0565b06bae24",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:gusto:7168696",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:7905576",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:reddit:8125507",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:reddit:7772274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:samsara:7982331",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:elastic:8347901",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:figma:6233043004",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hellofresh:8113665",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:doordashusa:7658934",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:spotify:b459a23c-18bd-43f6-a8fa-2a3165c8dac7",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:spotify:288ef608-a1e5-4127-b606-3a9981640f91",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8281941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:palantir:ca222ecd-b659-4e3e-aee5-d85655c7bbc8",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8931110002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:8892968002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8022713",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8931042002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:duolingo:8962924002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8304154",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:doordashusa:8204111",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8807816002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:toast:8267171",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:pinterest:8238679",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:zoox:0168ad29-2fd8-4c91-865c-b9fff8aa30c1",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8658738002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:cloudflare:7804941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:elastic:8306238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:affirm:8011130003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:airbnb:8331899",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:coinbase:8221238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:5601881",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:flexport:8040985",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hubspotjobs:8128853",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:cloudflare:8109620",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:gitlab:8827370002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:duolingo:8759720002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8224590",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:zoox:7bf2a9b3-8aa5-4950-b8b8-14306ef1069f",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:cloudflare:8050813",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8304288",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "ashby:plaid:98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hellofresh:7387627",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hellofresh:7704587",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8326579",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:airbnb:8329612",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:sofi:7963974003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:gitlab:8883003002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:lyft:8648040002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8946059002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:7813411",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:affirm:8003170003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:datadog:8128810",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8946083002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "ashby:notion:6597b600-7781-46e6-b70a-a9af4fb2b61b",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:samsara:7858719",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:toast:8243192",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "lever:zoox:17b2714f-5454-48a4-bb76-d14157575498",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:oscar:7921616",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:datadog:8226275",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:affirm:8011040003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:coinbase:8415721",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:sofi:7894776003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:affirm:8075412003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8177034",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:brex:8967970002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8264005",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:affirm:8006359003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:reddit:8407162",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:airbnb:8304183",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:asana:8017552",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hellofresh:8402212",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8226893",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:coinbase:8360386",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8140438",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:doordashusa:8237757",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:airbnb:8303047",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8406987",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "ashby:notion:be6e1a35-d467-48e6-96bf-62afc4ad0126",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:7110499002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:8326570002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:databricks:7649411002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8406995",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8306158",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:7737124",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8248427",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:verkada:5268914007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8128356",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:datadog:8121553",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8175661",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8220791",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:datadog:8139190",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:brex:8932573002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8731862002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:7172630",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8367100",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8407547",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:brex:8959174002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:pinterest:8219728",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:spacex:8675308002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:verkada:5255690007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hellofresh:8239228",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:brex:8965546002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:okta:8162877",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:cloudflare:8374274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:gitlab:8920177002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:pinterest:8239425",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:stripe:8332884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:7996805",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hubspotjobs:5986980",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:reddit:7701558",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8355201",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:pinterest:8395884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:twilio:8306459",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:verkada:5255170007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:brex:8784432002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:mongodb:8348261",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-ai",
+      "jobId": "greenhouse:hellofresh:8403378",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:coinbase:8250032",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:samsara:8223708",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "ashby:plaid:8b5aa324-bbb5-472b-8536-76b705c80829",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:coinbase:7993006",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:chime:8594959002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:chime:8779819002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8716662002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:8592951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:8928995002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:elastic:8285461",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:reddit:8359289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:samsara:8247289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:gitlab:8895702002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:elastic:8258750",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:8893596002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8403104",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8692498002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8128431",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8328622",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:7917957",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8946179002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8955951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8186442",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8405220",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:pinterest:7656243",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:8592952002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:toast:7931717",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8895420002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:coinbase:7948222",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8282012",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "ashby:notion:3979a6f5-2abb-447b-bd3a-0565b06bae24",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:gusto:7168696",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:7905576",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:reddit:8125507",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:reddit:7772274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:samsara:7982331",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:elastic:8347901",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:figma:6233043004",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hellofresh:8113665",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:doordashusa:7658934",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:spotify:b459a23c-18bd-43f6-a8fa-2a3165c8dac7",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:spotify:288ef608-a1e5-4127-b606-3a9981640f91",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8281941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:palantir:ca222ecd-b659-4e3e-aee5-d85655c7bbc8",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8931110002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:8892968002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8022713",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8931042002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:duolingo:8962924002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8304154",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:doordashusa:8204111",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8807816002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:toast:8267171",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:pinterest:8238679",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:zoox:0168ad29-2fd8-4c91-865c-b9fff8aa30c1",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8658738002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:cloudflare:7804941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:elastic:8306238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:affirm:8011130003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:airbnb:8331899",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:coinbase:8221238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:5601881",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:flexport:8040985",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hubspotjobs:8128853",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:cloudflare:8109620",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:gitlab:8827370002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:duolingo:8759720002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8224590",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:zoox:7bf2a9b3-8aa5-4950-b8b8-14306ef1069f",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:cloudflare:8050813",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8304288",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "ashby:plaid:98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hellofresh:7387627",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hellofresh:7704587",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8326579",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:airbnb:8329612",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:sofi:7963974003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:gitlab:8883003002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:lyft:8648040002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8946059002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:7813411",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:affirm:8003170003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:datadog:8128810",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8946083002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "ashby:notion:6597b600-7781-46e6-b70a-a9af4fb2b61b",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:samsara:7858719",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:toast:8243192",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "lever:zoox:17b2714f-5454-48a4-bb76-d14157575498",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:oscar:7921616",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:datadog:8226275",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:affirm:8011040003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:coinbase:8415721",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:sofi:7894776003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:affirm:8075412003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8177034",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:brex:8967970002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8264005",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:affirm:8006359003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:reddit:8407162",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:airbnb:8304183",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:asana:8017552",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hellofresh:8402212",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8226893",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:coinbase:8360386",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8140438",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:doordashusa:8237757",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:airbnb:8303047",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8406987",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "ashby:notion:be6e1a35-d467-48e6-96bf-62afc4ad0126",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:7110499002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:8326570002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:databricks:7649411002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8406995",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8306158",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:7737124",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8248427",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:verkada:5268914007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8128356",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:datadog:8121553",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8175661",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8220791",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:datadog:8139190",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:brex:8932573002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8731862002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:7172630",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8367100",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8407547",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:brex:8959174002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:pinterest:8219728",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:spacex:8675308002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:verkada:5255690007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hellofresh:8239228",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:brex:8965546002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:okta:8162877",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:cloudflare:8374274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:gitlab:8920177002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:pinterest:8239425",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:stripe:8332884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:7996805",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hubspotjobs:5986980",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:reddit:7701558",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8355201",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:pinterest:8395884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:twilio:8306459",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:verkada:5255170007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:brex:8784432002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:mongodb:8348261",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-data",
+      "jobId": "greenhouse:hellofresh:8403378",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:coinbase:8250032",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:samsara:8223708",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "ashby:plaid:8b5aa324-bbb5-472b-8536-76b705c80829",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:coinbase:7993006",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:chime:8594959002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:chime:8779819002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8716662002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:8592951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:8928995002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:elastic:8285461",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:reddit:8359289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:samsara:8247289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:gitlab:8895702002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:elastic:8258750",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:8893596002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8403104",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8692498002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8128431",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8328622",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:7917957",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8946179002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8955951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8186442",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8405220",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:pinterest:7656243",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:8592952002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:toast:7931717",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8895420002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:coinbase:7948222",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8282012",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "ashby:notion:3979a6f5-2abb-447b-bd3a-0565b06bae24",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:gusto:7168696",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:7905576",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:reddit:8125507",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:reddit:7772274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:samsara:7982331",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:elastic:8347901",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:figma:6233043004",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hellofresh:8113665",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:doordashusa:7658934",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:spotify:b459a23c-18bd-43f6-a8fa-2a3165c8dac7",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:spotify:288ef608-a1e5-4127-b606-3a9981640f91",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8281941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:palantir:ca222ecd-b659-4e3e-aee5-d85655c7bbc8",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8931110002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:8892968002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8022713",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8931042002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:duolingo:8962924002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8304154",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:doordashusa:8204111",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8807816002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:toast:8267171",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:pinterest:8238679",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:zoox:0168ad29-2fd8-4c91-865c-b9fff8aa30c1",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8658738002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:cloudflare:7804941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:elastic:8306238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:affirm:8011130003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:airbnb:8331899",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:coinbase:8221238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:5601881",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:flexport:8040985",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hubspotjobs:8128853",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:cloudflare:8109620",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:gitlab:8827370002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:duolingo:8759720002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8224590",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:zoox:7bf2a9b3-8aa5-4950-b8b8-14306ef1069f",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:cloudflare:8050813",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8304288",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "ashby:plaid:98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hellofresh:7387627",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hellofresh:7704587",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8326579",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:airbnb:8329612",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:sofi:7963974003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:gitlab:8883003002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:lyft:8648040002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8946059002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:7813411",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:affirm:8003170003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:datadog:8128810",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8946083002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "ashby:notion:6597b600-7781-46e6-b70a-a9af4fb2b61b",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:samsara:7858719",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:toast:8243192",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "lever:zoox:17b2714f-5454-48a4-bb76-d14157575498",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:oscar:7921616",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:datadog:8226275",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:affirm:8011040003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:coinbase:8415721",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:sofi:7894776003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:affirm:8075412003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8177034",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:brex:8967970002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8264005",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:affirm:8006359003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:reddit:8407162",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:airbnb:8304183",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:asana:8017552",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hellofresh:8402212",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8226893",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:coinbase:8360386",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8140438",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:doordashusa:8237757",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:airbnb:8303047",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8406987",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "ashby:notion:be6e1a35-d467-48e6-96bf-62afc4ad0126",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:7110499002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:8326570002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:databricks:7649411002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8406995",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8306158",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:7737124",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8248427",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:verkada:5268914007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8128356",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:datadog:8121553",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8175661",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8220791",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:datadog:8139190",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:brex:8932573002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8731862002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:7172630",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8367100",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8407547",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:brex:8959174002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:pinterest:8219728",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:spacex:8675308002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:verkada:5255690007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hellofresh:8239228",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:brex:8965546002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:okta:8162877",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:cloudflare:8374274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:gitlab:8920177002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:pinterest:8239425",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:stripe:8332884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:7996805",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hubspotjobs:5986980",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:reddit:7701558",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8355201",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:pinterest:8395884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:twilio:8306459",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:verkada:5255170007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:brex:8784432002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:mongodb:8348261",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-product",
+      "jobId": "greenhouse:hellofresh:8403378",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:coinbase:8250032",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:samsara:8223708",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "ashby:plaid:8b5aa324-bbb5-472b-8536-76b705c80829",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:coinbase:7993006",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:chime:8594959002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:chime:8779819002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8716662002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:8592951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:8928995002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:elastic:8285461",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:reddit:8359289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:samsara:8247289",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:gitlab:8895702002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:elastic:8258750",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:8893596002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8403104",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8692498002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8128431",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8328622",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:7917957",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8946179002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8955951002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8186442",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8405220",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:pinterest:7656243",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:8592952002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:toast:7931717",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8895420002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:coinbase:7948222",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8282012",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "ashby:notion:3979a6f5-2abb-447b-bd3a-0565b06bae24",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:gusto:7168696",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:7905576",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:reddit:8125507",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:reddit:7772274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:samsara:7982331",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:elastic:8347901",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:figma:6233043004",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hellofresh:8113665",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:doordashusa:7658934",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:spotify:b459a23c-18bd-43f6-a8fa-2a3165c8dac7",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:spotify:288ef608-a1e5-4127-b606-3a9981640f91",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8281941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:palantir:ca222ecd-b659-4e3e-aee5-d85655c7bbc8",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8931110002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:8892968002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8022713",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8931042002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:duolingo:8962924002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8304154",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:doordashusa:8204111",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8807816002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:toast:8267171",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:pinterest:8238679",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:zoox:0168ad29-2fd8-4c91-865c-b9fff8aa30c1",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8658738002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:cloudflare:7804941",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:elastic:8306238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:affirm:8011130003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:airbnb:8331899",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:coinbase:8221238",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:5601881",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:flexport:8040985",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hubspotjobs:8128853",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:cloudflare:8109620",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:gitlab:8827370002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:duolingo:8759720002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8224590",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:zoox:7bf2a9b3-8aa5-4950-b8b8-14306ef1069f",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:cloudflare:8050813",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8304288",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "ashby:plaid:98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hellofresh:7387627",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hellofresh:7704587",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8326579",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:airbnb:8329612",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:sofi:7963974003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:gitlab:8883003002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:lyft:8648040002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8946059002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:7813411",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:affirm:8003170003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:datadog:8128810",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8946083002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "ashby:notion:6597b600-7781-46e6-b70a-a9af4fb2b61b",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:samsara:7858719",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:toast:8243192",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "lever:zoox:17b2714f-5454-48a4-bb76-d14157575498",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:oscar:7921616",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:datadog:8226275",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:affirm:8011040003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:coinbase:8415721",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:sofi:7894776003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:affirm:8075412003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8177034",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:brex:8967970002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8264005",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:affirm:8006359003",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:reddit:8407162",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:airbnb:8304183",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:asana:8017552",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hellofresh:8402212",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8226893",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:coinbase:8360386",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8140438",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:doordashusa:8237757",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:airbnb:8303047",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8406987",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "ashby:notion:be6e1a35-d467-48e6-96bf-62afc4ad0126",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:7110499002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:8326570002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:databricks:7649411002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8406995",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8306158",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:7737124",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8248427",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:verkada:5268914007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8128356",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:datadog:8121553",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8175661",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8220791",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:datadog:8139190",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:brex:8932573002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8731862002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:7172630",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8367100",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8407547",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:brex:8959174002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:pinterest:8219728",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:spacex:8675308002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:verkada:5255690007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hellofresh:8239228",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:brex:8965546002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:okta:8162877",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:cloudflare:8374274",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:gitlab:8920177002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:pinterest:8239425",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:stripe:8332884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:7996805",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hubspotjobs:5986980",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:reddit:7701558",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8355201",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:pinterest:8395884",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:twilio:8306459",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:verkada:5255170007",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:brex:8784432002",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:mongodb:8348261",
+      "relevance": null,
+      "reason": ""
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "jobId": "greenhouse:hellofresh:8403378",
+      "relevance": null,
+      "reason": ""
+    }
+  ]
+}

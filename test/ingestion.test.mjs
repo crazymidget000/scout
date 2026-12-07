@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp} from 'node:fs/promises';
+import {mkdtemp,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -61,6 +61,17 @@ test('refresh retains failed-board cache as unverified and removes confirmed abs
   assert.equal((await catalog.refresh()).jobs[0].status,'open');
   state='error';let current=await catalog.refresh();assert.equal(current.jobs[0].status,'unverified');assert.equal(current.sources[0].status,'error');
   state='empty';current=await catalog.refresh();assert.equal(current.total,0);assert.equal(current.sources[0].status,'ok');
+});
+
+test('stale cached jobs return while sources refresh; completed refresh replaces the snapshot',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'scout-background-test-'));
+  const oldTime=new Date(Date.now()-2*86400000).toISOString();
+  await writeFile(join(dir,'catalog.json'),JSON.stringify({boards:{[source.id]:normalizeJobs(source,{jobs:[raw]},oldTime)},sources:[{id:source.id,status:'ok',count:1}],refreshedAt:oldTime}));
+  let release;const waiting=new Promise(r=>release=r);
+  const catalog=createCatalog({directory:pathToFileURL(dir+'/'),sources:[source],fetcher:async()=>{await waiting;return {ok:true,text:async()=>JSON.stringify({jobs:[]})};}});
+  const cached=await catalog.get();assert.equal(cached.total,1);assert.equal(cached.refreshing,true);
+  const same=await catalog.peek();assert.equal(same.jobs,cached.jobs,'same immutable catalog snapshot is reused');
+  release();await catalog.refresh();assert.equal((await catalog.peek()).total,0);
 });
 test('resume skill suggestions match words, not substrings, and invalid PDFs fail safely',async()=>{
   assert.deepEqual(suggestSkills('SQL, Excel and C++'),['Excel','SQL','C++']);

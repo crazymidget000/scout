@@ -1,7 +1,7 @@
 import {qualificationBullets,qualificationScore} from './qualifications.mjs';
 const DEFAULT_MODEL='openai/gpt-4.1-mini';
 export class AIError extends Error {
-  constructor(message,status=502){super(message);this.status=status;}
+  constructor(message,status=502,code='ai_error',retryAfterSeconds=null){super(message);this.status=status;this.code=code;this.retryAfterSeconds=retryAfterSeconds;}
 }
 const compact=value=>String(value||'').replace(/\s+/g,' ').trim().toLowerCase();
 const quoted=(source,quote)=>typeof quote==='string'&&quote.trim().length>=3&&compact(source).includes(compact(quote));
@@ -29,11 +29,12 @@ export function createAIService({key=process.env.OPENROUTER_API_KEY,model=proces
   async function request(task,input,maxTokens=3500){
     if(!key)throw new AIError('OpenRouter key is not configured. Add it to .env and restart Scout.',503);
     attempts=attempts.filter(t=>Date.now()-t<3600000);
-    if(active>=2||attempts.length>=maxRequests)throw new AIError('AI request limit reached. Please wait before trying again. Local matching is still available.',429);
+    if(attempts.length>=maxRequests)throw new AIError('Scout reached its local hourly AI request budget. Previously completed checks remain available. Retry after the cooldown.',429,'local_budget',Math.max(1,Math.ceil((attempts[0]+3600000-Date.now())/1000)));
+    if(active>=2)throw new AIError('Two AI requests are already running. Wait for them to finish, then retry the unchecked jobs.',429,'ai_busy',5);
     active++;attempts.push(Date.now());
     try{
       const response=await fetchImpl('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json','X-Title':'Scout local workspace'},signal:AbortSignal.timeout(timeoutMs),body:JSON.stringify({model,temperature:0,max_tokens:maxTokens,response_format:{type:'json_object'},provider:{data_collection:'deny',zdr:true,require_parameters:true},messages:[{role:'system',content:instructions+'\n'+task},{role:'user',content:JSON.stringify(input)}]})});
-      if(!response.ok){const messages={401:'OpenRouter rejected the API key. Check your local .env key.',402:'OpenRouter has insufficient credits or a key spending limit. Check your OpenRouter account.',403:'OpenRouter denied this request. Check model and account permissions.',404:'The configured model has no available route matching the privacy settings.',429:'OpenRouter is rate limited. Please try again later.'};throw new AIError(messages[response.status]||`OpenRouter is unavailable (HTTP ${response.status}). Try again later.`);}
+      if(!response.ok){const messages={401:'OpenRouter rejected the API key. Check your local .env key.',402:'OpenRouter has insufficient credits or a key spending limit. Check your OpenRouter account.',403:'OpenRouter denied this request. Check model and account permissions.',404:'The configured model has no available route matching the privacy settings.',429:'OpenRouter is rate limited. Please try again later.'};const raw=response.headers.get('retry-after');const wait=raw?(Number.isFinite(Number(raw))?Number(raw):Math.ceil((Date.parse(raw)-Date.now())/1000)):null;throw new AIError(messages[response.status]||`OpenRouter is unavailable (HTTP ${response.status}). Try again later.`,response.status,'provider_'+response.status,Number.isFinite(wait)&&wait>0?Math.ceil(wait):response.status===429?60:null);}
       const payload=await response.json();
       if(payload.error||payload.choices?.[0]?.finish_reason==='length')throw new AIError('AI could not finish the response. Your profile is unchanged.');
       const content=payload.choices?.[0]?.message?.content;
@@ -44,7 +45,7 @@ export function createAIService({key=process.env.OPENROUTER_API_KEY,model=proces
     }catch(error){if(error instanceof AIError)throw error;throw new AIError('Unable to reach OpenRouter or the request timed out. Your profile is unchanged.');}finally{active--;}
   }
   return {
-    status:()=>({configured:Boolean(key),model,lastSuccess}),
+      status:()=>({configured:Boolean(key),model,lastSuccess,activeRequests:active,requestsRemaining:Math.max(0,maxRequests-attempts.filter(t=>Date.now()-t<3600000).length)}),
     async extract(text){
       if(typeof text!=='string'||text.trim().length<30||text.length>60000)throw new AIError('Resume text must contain 30 to 60,000 characters.',400);
       const source=redactContact(text);
@@ -82,9 +83,9 @@ export function createAIService({key=process.env.OPENROUTER_API_KEY,model=proces
         for(const job of selected){const result=readJob(job,first);if(result)results.set(job.id,result);}
         const missing=selected.filter(j=>!results.has(j.id));
         if(missing.length){
-          let retryError='AI did not complete these qualification checks after one retry. Select Find my matches to try again.';
-          try{const second=await ask(missing);for(const job of missing){const result=readJob(job,second);if(result)results.set(job.id,result);}}catch(error){retryError=error instanceof AIError?error.message:'AI retry failed.';}
-          for(const job of missing)if(!results.has(job.id))results.set(job.id,{jobId:job.id,state:'paused',checks:[],score:null,total:0,message:retryError});
+          let retryError=new AIError('AI returned incomplete qualification checks after one retry. Retry the unchecked jobs.');
+          try{const second=await ask(missing);for(const job of missing){const result=readJob(job,second);if(result)results.set(job.id,result);}}catch(error){retryError=error instanceof AIError?error:new AIError('AI retry failed.');}
+          for(const job of missing)if(!results.has(job.id))results.set(job.id,{jobId:job.id,state:'paused',checks:[],score:null,total:0,message:retryError.message,code:retryError.code,retryAfterSeconds:retryError.retryAfterSeconds});
         }
       }
       return candidates.map(job=>results.get(job.id)||{jobId:job.id,checks:[],score:null,total:0,state:'no_section',message:'No basic/minimum qualification section was recognized. Read the original posting; no score is assumed.'});

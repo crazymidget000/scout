@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAIService,validateExtraction,validateAssessment,redactContact} from '../src/ai.mjs';
+import {createAIService,AIError,validateExtraction,validateAssessment,redactContact} from '../src/ai.mjs';
 import {createServer} from '../server.mjs';
 const resume='Built monthly budget models in Excel. Bachelor of Economics, completed 2025.';
 const job={id:'test-ai',title:'Analyst',description:'Excel proficiency required. Two years of relevant experience required.'};
@@ -11,6 +11,21 @@ test('AI drops invented quotations and downgrades unsupported conclusions to unk
   const result=validateAssessment({checks:[...answer.checks,{requirement:'Tenure',jdQuote:'Two years of relevant experience required.',profileQuote:'Ten years at Example',status:'gap',preferred:false,explanation:'Wrong'}],adjacentRoles:[{title:'Engineer',reason:'Invented',profileQuote:'Expert in Python'}]},job.description,resume);
   assert.equal(result.checks[1].status,'unknown');assert.equal(result.checks[1].profileQuote,null);assert.equal(result.score,50);assert.equal(result.adjacentRoles.length,0);
   assert.throws(()=>validateAssessment({checks:[{...answer.checks[0],jdQuote:'Invented JD requirement'}]},job.description,resume));
+});
+
+test('local budget and provider errors expose safe, distinct retry information',async()=>{
+  const limited=createAIService({key:'test',maxRequests:1,fetchImpl:async()=>response({skills:[],experience:[],education:[]})});
+  await limited.extract(resume);
+  await assert.rejects(limited.extract(resume),e=>e.code==='local_budget'&&e.retryAfterSeconds>3500&&e.status===429);
+  const provider=createAIService({key:'test',fetchImpl:async()=>new Response('private error',{status:429,headers:{'Retry-After':'30'}})});
+  await assert.rejects(provider.extract(resume),e=>e.code==='provider_429'&&e.retryAfterSeconds===30&&!e.message.includes('private'));
+});
+
+test('HTTP preserves retry metadata without exposing provider payloads',async t=>{
+  const server=createServer({}, {extract:async()=>{throw new AIError('Hourly budget reached',429,'local_budget',90);}});
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));
+  const result=await fetch(`http://127.0.0.1:${server.address().port}/api/ai/extract`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:resume})});
+  assert.equal(result.status,429);assert.deepEqual(await result.json(),{error:'Hourly budget reached',code:'local_budget',retryAfterSeconds:90});
 });
 test('AI requests are server-only, redact basic contacts and require a reviewed profile',async()=>{
   let sent;

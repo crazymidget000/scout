@@ -8,3 +8,4 @@ uploads/
 .trash/
 coverage/
 .vscode/
+session_logs/

@@ -1,0 +1,228 @@
+{
+  "createdAt": "2026-12-03T17:01:46.756Z",
+  "datasetSha256": "88fb8a2f1988450a902a18dc5f07196c041260d74b7af17ebeccf9988089f4fa",
+  "postings": 150,
+  "profiles": 5,
+  "judgedPairs": 0,
+  "notes": [
+    "Keyword baseline searches all snapshot jobs; Scout rules additionally apply role-title retrieval. This is a system-level comparison, not an isolated LLM effect.",
+    "LLM condition only reorders the rule top 10: Precision@10 cannot change relative to that shortlist. nDCG@10 can reflect order changes.",
+    "The frontend per-page qualification-score ordering is not evaluated by this runner.",
+    "No quality claim is valid until human relevance labels and explanation-grounding reviews are completed."
+  ],
+  "results": [
+    {
+      "profileId": "synthetic-finance",
+      "aiStatus": "not_run",
+      "methods": {
+        "keyword": {
+          "top10": [
+            "greenhouse:coinbase:7993006",
+            "greenhouse:mongodb:8403104",
+            "ashby:plaid:8b5aa324-bbb5-472b-8536-76b705c80829",
+            "greenhouse:airbnb:8329612",
+            "greenhouse:coinbase:8250032",
+            "greenhouse:mongodb:8328622",
+            "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+            "greenhouse:affirm:8003170003",
+            "greenhouse:affirm:8011040003",
+            "greenhouse:airbnb:8331899"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        },
+        "scout_rules": {
+          "top10": [
+            "greenhouse:coinbase:8250032",
+            "greenhouse:mongodb:8328622",
+            "greenhouse:stripe:8186442",
+            "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+            "greenhouse:chime:8779819002",
+            "greenhouse:coinbase:7948222",
+            "greenhouse:mongodb:8403104",
+            "greenhouse:okta:8128431",
+            "greenhouse:coinbase:7993006",
+            "greenhouse:okta:7917957"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        }
+      }
+    },
+    {
+      "profileId": "synthetic-ai",
+      "aiStatus": "not_run",
+      "methods": {
+        "keyword": {
+          "top10": [
+            "greenhouse:databricks:8892968002",
+            "greenhouse:doordashusa:8204111",
+            "greenhouse:elastic:8347901",
+            "greenhouse:gusto:7168696",
+            "greenhouse:mongodb:8355201",
+            "greenhouse:okta:8281941",
+            "greenhouse:okta:8282012",
+            "greenhouse:okta:8304288",
+            "greenhouse:reddit:7772274",
+            "greenhouse:samsara:7858719"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        },
+        "scout_rules": {
+          "top10": [
+            "greenhouse:spacex:8658738002",
+            "lever:palantir:636fc05c-d348-4a06-be51-597cb9e07488",
+            "lever:palantir:ca222ecd-b659-4e3e-aee5-d85655c7bbc8",
+            "greenhouse:okta:8281941",
+            "greenhouse:spacex:8931042002",
+            "greenhouse:spacex:8931110002",
+            "greenhouse:duolingo:8962924002",
+            "greenhouse:okta:8282012",
+            "lever:spotify:288ef608-a1e5-4127-b606-3a9981640f91",
+            "lever:zoox:17b2714f-5454-48a4-bb76-d14157575498"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        }
+      }
+    },
+    {
+      "profileId": "synthetic-data",
+      "aiStatus": "not_run",
+      "methods": {
+        "keyword": {
+          "top10": [
+            "greenhouse:gitlab:8827370002",
+            "greenhouse:hellofresh:7704587",
+            "greenhouse:hellofresh:7387627",
+            "greenhouse:mongodb:8224590",
+            "greenhouse:okta:8304288",
+            "greenhouse:stripe:5601881",
+            "greenhouse:stripe:8186442",
+            "greenhouse:stripe:8326579",
+            "ashby:notion:6597b600-7781-46e6-b70a-a9af4fb2b61b",
+            "greenhouse:affirm:8003170003"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        },
+        "scout_rules": {
+          "top10": [
+            "greenhouse:flexport:8040985",
+            "greenhouse:stripe:5601881",
+            "greenhouse:gitlab:8827370002",
+            "greenhouse:hellofresh:7387627",
+            "greenhouse:hellofresh:7704587",
+            "greenhouse:stripe:8186442",
+            "greenhouse:cloudflare:8109620",
+            "greenhouse:mongodb:8224590",
+            "greenhouse:okta:8304288"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        }
+      }
+    },
+    {
+      "profileId": "synthetic-product",
+      "aiStatus": "not_run",
+      "methods": {
+        "keyword": {
+          "top10": [
+            "greenhouse:airbnb:8331899",
+            "greenhouse:brex:8959174002",
+            "greenhouse:brex:8965546002",
+            "greenhouse:hellofresh:8402212",
+            "greenhouse:okta:8304288",
+            "greenhouse:samsara:7858719",
+            "ashby:notion:be6e1a35-d467-48e6-96bf-62afc4ad0126",
+            "ashby:plaid:98c030bd-a72d-4045-87aa-b8ff7d0d43fb",
+            "greenhouse:affirm:8003170003",
+            "greenhouse:affirm:8011040003"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        },
+        "scout_rules": {
+          "top10": [
+            "greenhouse:flexport:8040985",
+            "greenhouse:hellofresh:7387627",
+            "greenhouse:coinbase:8250032",
+            "greenhouse:verkada:5268914007",
+            "greenhouse:mongodb:8406987",
+            "greenhouse:affirm:8011040003",
+            "greenhouse:databricks:7649411002",
+            "greenhouse:datadog:8128810",
+            "greenhouse:elastic:8306238",
+            "greenhouse:asana:8017552"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        }
+      }
+    },
+    {
+      "profileId": "synthetic-marketing",
+      "aiStatus": "not_run",
+      "methods": {
+        "keyword": {
+          "top10": [
+            "greenhouse:brex:8784432002",
+            "greenhouse:verkada:5255690007",
+            "greenhouse:affirm:8011130003",
+            "greenhouse:brex:8932573002",
+            "greenhouse:brex:8965546002",
+            "greenhouse:datadog:8121553",
+            "greenhouse:duolingo:8759720002",
+            "greenhouse:gitlab:8920177002",
+            "greenhouse:hellofresh:8403378",
+            "greenhouse:okta:8407547"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        },
+        "scout_rules": {
+          "top10": [
+            "greenhouse:cloudflare:8374274",
+            "greenhouse:verkada:5255690007",
+            "greenhouse:hellofresh:8403378"
+          ],
+          "metrics": {
+            "state": "pending_human_labels",
+            "precisionAt10": null,
+            "ndcgAt10": null
+          }
+        }
+      }
+    }
+  ],
+  "evidence": []
+}

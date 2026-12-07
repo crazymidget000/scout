@@ -44,23 +44,29 @@ export function deduplicateJobs(jobs) {
 }
 
 export function createCatalog({directory=new URL('../.data/',import.meta.url),fetcher=fetch,sources=defaultSources}={}) {
-  let boards=[...sources], state={sources:[],boards:{},refreshedAt:null}, pending=null,loaded=false;
+  let boards=[...sources], state={sources:[],boards:{},refreshedAt:null}, pending=null,loaded=false,loadPending=null,snapshotCache=null;
   const file = name => new URL(name, directory);
   async function load() {
     if(loaded)return;
+    if(loadPending)return loadPending;
+    loadPending=(async()=>{
     try { state=JSON.parse(await readFile(file('catalog.json'),'utf8')); } catch {}
     try { const custom=JSON.parse(await readFile(file('sources.json'),'utf8')); boards=[...boards,...custom.map(validateSource).filter(s=>!boards.some(b=>b.id===s.id))]; } catch {}
     loaded=true;
+    })();
+    try{await loadPending;}finally{loadPending=null;}
   }
   async function save(name,value) {await mkdir(directory,{recursive:true});await writeFile(file(`${name}.tmp`),JSON.stringify(value));await rename(file(`${name}.tmp`),file(name));}
   function snapshot() {
+    if(snapshotCache)return {...snapshotCache,refreshing:Boolean(pending)};
     // Upgrade older cached evidence once, without claiming it was fetched again.
-    for(const [id,records] of Object.entries(state.boards))state.boards[id]=records.map(j=>j.evidenceVersion===4?j:{...j,evidenceVersion:4,description:postingText(j.description),...((j.salary&&(!j.salaryEvidence||j.salaryEvidence[0]?.source==='Employer salary field'))?{salary:j.salary,salaryEvidence:j.salaryEvidence||[{label:j.salary,text:j.salary,source:'Employer salary field'}]}:extractSalary(j.description)),experienceRequirements:extractExperience(j.description)});
+    for(const [id,records] of Object.entries(state.boards))state.boards[id]=records.map(j=>j.evidenceVersion===5?j:{...j,evidenceVersion:5,description:postingText(j.description),...(Array.isArray(j.salaryEvidence)?{}:(j.salary?{salaryEvidence:[{label:j.salary,text:j.salary,source:'Employer salary field'}]}:extractSalary(j.description))),experienceRequirements:j.experienceRequirements||extractExperience(j.description)});
     const jobs=deduplicateJobs(Object.values(state.boards).flat());
-    return {jobs,sources:boards.map(s=>({...s,...state.sources.find(x=>x.id===s.id),url:sourceURL(s)})),refreshedAt:state.refreshedAt,refreshing:Boolean(pending),total:jobs.length};
+    snapshotCache={jobs,sources:boards.map(s=>({...s,...state.sources.find(x=>x.id===s.id),url:sourceURL(s)})),refreshedAt:state.refreshedAt,total:jobs.length};
+    return {...snapshotCache,refreshing:Boolean(pending)};
   }
   async function refresh() {
-    await load(); if(pending)return pending;
+    if(!loaded)await load(); if(pending)return pending;
     pending=(async()=>{
       const queue=[...boards], statuses=[], next={...state.boards};
       async function worker() {
@@ -80,14 +86,14 @@ export function createCatalog({directory=new URL('../.data/',import.meta.url),fe
         }
       }
       await Promise.all(Array.from({length:4},worker));
-      state={boards:next,sources:statuses,refreshedAt:new Date().toISOString()};
+      state={boards:next,sources:statuses,refreshedAt:new Date().toISOString()};snapshotCache=null;
       await save('catalog.json',state);return snapshot();
     })();
     try{return await pending;}finally{pending=null;}
   }
   return {
-    async get(){await load();if(!state.refreshedAt || Date.now()-Date.parse(state.refreshedAt)>DAY) await refresh();return snapshot();},
+    async get(){await load();if(!state.refreshedAt)await refresh();else if(Date.now()-Date.parse(state.refreshedAt)>DAY&&!pending){void refresh().catch(()=>{});}return snapshot();},
     async peek(){await load();return snapshot();},refresh,
-    async add(value){await load();const source=validateSource(value);if(boards.some(s=>s.id===source.id))throw new Error('This board is already connected.');if(boards.length>=100)throw new Error('This local version supports up to 100 boards.');boards.push(source);await save('sources.json',boards.filter(s=>!sources.some(d=>d.id===s.id)));return source;}
+    async add(value){await load();const source=validateSource(value);if(boards.some(s=>s.id===source.id))throw new Error('This board is already connected.');if(boards.length>=100)throw new Error('This local version supports up to 100 boards.');boards.push(source);snapshotCache=null;await save('sources.json',boards.filter(s=>!sources.some(d=>d.id===s.id)));return source;}
   };
 }

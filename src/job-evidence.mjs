@@ -16,7 +16,9 @@ export function postingText(value='') {
     .replace(/<\/(?:li|tr)>/gi,'\n')
     .replace(/<[^>]*>/g,'')
     .replace(/[\t\u00a0 ]+/g,' ')
-    .replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').replace(/(•[^\n]+)\n{2,}(?=•)/g,'$1\n').trim();
+    .replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n')
+    .replace(/(^|\n)•[ \t]*\n+[ \t]*(?=[^\s•])/g,'$1• ')
+    .replace(/(•[^\n]+)\n{2,}(?=•)/g,'$1\n').trim();
 }
 export function extractSalary(text,structured=null) {
   if(structured && Number.isFinite(structured.min)&&Number.isFinite(structured.max)&&structured.min>0&&structured.max>=structured.min){
