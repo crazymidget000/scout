@@ -9,3 +9,8 @@ uploads/
 coverage/
 .vscode/
 session_logs/
+
+# Course deliverables kept out of the code repository
+presentation/
+figures/
+showcase_report.md

@@ -10,6 +10,12 @@ Use Node.js 22.13 or newer. In PowerShell, run:
 
 ```powershell
 npm.cmd install
+Copy-Item .env.example .env   # skip if .env already exists
+```
+
+**Add your own OpenRouter API key.** Open `.env` and set `OPENROUTER_API_KEY=` to a key from [openrouter.ai](https://openrouter.ai/keys). The repository does not include a key, and AI requests are billed to the account that owns the key. Without a key, Scout still starts and lists public jobs, but AI resume drafting and match scoring show a "key is not configured" message. See [Secrets and development](#secrets-and-development) for details.
+
+```powershell
 npm.cmd start
 ```
 
